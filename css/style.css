@@ -60,317 +60,422 @@ a {
 }
 
 /* Showcase */
-.jumbotron {
-    height: 100vh;
-    background-size: cover;
-    background-position: center;
+#showcase {
+    position: relative;
     display: flex;
     align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 7.5rem 0 5rem;
+    margin: 0;
     background-color: var(--second-secondary);
-    margin: 0px;
+    color: var(--text-color);
 }
 
-.showcase-detail{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.showcase-detail {
+    text-align: center;
 }
 
 .showcase-detail .name {
+    font-size: clamp(2rem, 5vw, 3.85rem);
     font-weight: 700;
-    letter-spacing: 2px;
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+    letter-spacing: .015em;
+    text-shadow: 2px 3px 4px rgba(17, 45, 78, .12);
+    margin-bottom: 1.1rem;
 }
 
-#wd, #cp{
-  color: #3F72AF;
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  background-color: rgba(255, 255, 255, 0.5);
-  padding: 5px 15px;
-  border-radius: 5px;
-  margin-top: 10px;
-  display: inline-block;
+#wd {
+    display: inline-block;
+    margin: 0;
+    padding: .38em .8em;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, .55);
+    color: var(--secondary-color);
+    font-size: clamp(1.05rem, 1.8vw, 1.38rem);
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
 }
 
 .showcase-detail .lead {
-    text-align: justify;
-    max-width: 650px;
-    line-height: 1.8;
-    color: var(--text-color);
-    font-size: 1.1rem;
-    margin-top: 30px !important;
-    font-weight: 500;
+    max-width: 29rem;
+    margin: 1.65rem auto 1.95rem;
+    font-size: 1.14rem;
+    line-height: 1.75;
+    font-weight: 400;
+    text-wrap: balance;
 }
 
-/* Profile image */
-.image-wrapper {
-    position: relative;
+.showcase-detail strong {
+    font-weight: 600;
+}
+
+.showcase-detail strong:last-of-type {
+    white-space: nowrap;
+}
+
+/* The icons stay clickable as the labels expand. */
+.hero-links {
+    --icon-size: 3.5rem;
+    --link-size: 9.5rem;
     display: flex;
     justify-content: center;
+    gap: .85rem;
+}
+
+.hero-links .button {
+    display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    justify-content: center;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    border-radius: 2rem;
+    overflow: hidden;
+    background: var(--text-color);
+    color: var(--primary-color);
+    font-size: .95rem;
+    text-decoration: none;
+    transition: width .32s ease, box-shadow .25s ease;
 }
 
-.box{
+.hero-links i {
+    font-size: 1.55rem;
+}
+
+.hero-links span {
+    overflow: hidden;
+    max-width: 0;
+    opacity: 0;
+    transition: max-width .32s ease, margin .32s ease, opacity .2s ease;
+}
+
+#resume-button {
+    width: var(--link-size);
+}
+
+#resume-button span {
+    max-width: 6rem;
+    margin-left: .65rem;
+    opacity: 1;
+}
+
+@media (min-width: 768px) {
+    .hero-links .button:is(:hover, :focus-visible) {
+        width: var(--link-size);
+    }
+
+    .hero-links .button:is(:hover, :focus-visible) span {
+        max-width: 6rem;
+        margin-left: .65rem;
+        opacity: 1;
+    }
+}
+
+.hero-links .button:hover {
+    box-shadow: 0 5px 12px rgba(17, 45, 78, .22);
+}
+
+#showcase a:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 4px;
+}
+
+/* Keep the top of the portrait outside the circle. */
+.showcase-profile .box {
     position: relative;
-    width: 400px;
-    height: 550px;
-    background-color: var(--second-secondary);
-    overflow: hidden !important;
+    width: min(94%, 25rem);
+    margin-inline: auto;
+    aspect-ratio: 454 / 550;
+    overflow: hidden;
+    border-radius: 0 0 50% 50% / 0 0 41.27% 41.27%;
     animation: profileMove 4s ease-in-out infinite;
-    margin-bottom: 5rem
-
 }
 
-.box::before{
-    content: '';
+.showcase-profile .box::before,
+.showcase-profile .box::after {
+    content: "";
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 400px;
-    height: 400px;
-    background-color: transparent;
-    border-radius: 50%;
-    z-index: 1;
-    box-shadow: 0 100px 0 40px var(--second-secondary);
-    transition: all 1s;
-}
-
-.box::after{
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 400px;
-    height: 400px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    border: 6px solid transparent;
-    border-bottom:  6px solid var(--text-color);
-    border-right:  6px solid var(--text-color);
-    border-left:  6px solid var(--text-color);
-    transition: all 1s;
-}
-
-.box .circle{
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 400px;
-    height: 400px;
-    background-color: var(--primary-color);
-    overflow: hidden !important;
-    border-radius: 50%;
-    border: 6px solid var(--text-color);
-    transition: all 1s;
-}
-
-.box .circle img,
-.box img{
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    height: 550px;
     width: 100%;
-    max-width: 400px;
+    aspect-ratio: 1;
+    border: 6px solid var(--text-color);
+    border-radius: 50%;
+}
+
+.showcase-profile .box::before {
+    background: var(--primary-color);
+}
+
+.showcase-profile .box::after {
+    border-top-color: transparent;
+}
+
+.showcase-profile img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
     height: auto;
-    transition: all 1s;
+    transition: opacity .55s ease;
 }
 
 #profile-image-hover {
     opacity: 0;
-    transition: all 1s;
 }
 
-#profile-image-hover2 {
+#showcase:has(.hero-links a:is(:hover, :focus-visible), .box:hover) #profile-image {
     opacity: 0;
-    transition: all 1s;
-
 }
 
-.button {
-    border-radius: 50%; 
-    background-color: var(--text-color); 
-    color: var(--primary-color); 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    cursor: pointer;
-    overflow: hidden;
-    transition: all .5s ease; 
-    margin: 5px;
-    padding: 0rem; 
-    font-size: 1.6rem; 
-    width: 3.5rem; 
-    height: 3.5rem; 
-}
-
-.button a {
-    text-decoration: none;
-}
-
-.button .icon {
-    font-size: 2rem !important; 
-    color: var(--text-color); 
-    transition: opacity .5s ease; 
-}
-
-.button .text {
-    display: none;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: var(--text-color);
-    color: var(--primary-color); 
-    padding: 1rem; 
-    border-radius: 1.5rem; 
-    font-size: 1.2rem;
-    white-space: nowrap;
-    transition: opacity .5s ease; 
-}
-
-.button:hover {
-    border-radius: 1.5rem; 
-    width: 10rem; 
-}
-
-.button:hover .text {
-    display: block;
+#showcase:has(.hero-links a:is(:hover, :focus-visible), .box:hover) #profile-image-hover {
     opacity: 1;
-    transition: opacity .5s ease; 
 }
 
-.button:hover .icon {
-    opacity: 0;
-}
-
-.button:hover {
-    background-color: var(--text-color); 
-}
-
-/* Responsive buttons */
-@media screen and (max-width: 768px) {
-    .button {
-        padding: 1rem; 
-        font-size: 1.5rem; 
-        width: 4rem; 
-        height: 4rem;
-    }
-}
-@media screen and (max-width: 400px) {
-}
-
-
-/* Cubes */
-#cube1 {
+/* Keep the rotating logos in the margins, away from the copy and photo. */
+.cube {
     position: absolute;
-    left: 150px;
-    top: 100px;
-    font-size: 30px;
-    color: var(--text-color);
-    transform-style: preserve-3d;
+    line-height: 1;
+    pointer-events: none;
+}
+
+#cube1 {
+    left: 10%;
+    top: max(6.6rem, 14%);
+    font-size: 1.9rem;
     animation: rotateAndMove2 15s ease-in-out infinite;
 }
 
 #cube2 {
-    position: absolute;
-    right: 100px;
-    top: 100px;
-    font-size: 50px;
+    right: 7%;
+    top: max(6.6rem, 14%);
+    font-size: 3rem;
     color: var(--yellow);
-    transform-style: preserve-3d;
     animation: rotateZ 10s ease-in-out infinite reverse;
 }
 
 #cube3 {
-    position: absolute;
-    left: 100px;
-    top: 500px;
-    font-size: 50px;
+    left: 7%;
+    bottom: 24%;
+    font-size: 3rem;
     color: var(--secondary-color);
-    transform-style: preserve-3d;
     animation: rotateAndMove2 10s ease-in-out infinite;
 }
 
 #cube4 {
-    position: absolute;
-    right: 200px;
-    bottom: 100px;
-    font-size: 30px;
+    right: 13%;
+    bottom: 9%;
+    font-size: 1.9rem;
     color: var(--red);
-    transform-style: preserve-3d;
     animation: rotateZ 10s ease-in-out infinite;
 }
 
-/* Responsive Showcase */
-@media only screen and (max-width: 770px) {
-  
-  .cube{
-    display: none;
-  }
+.hero-next {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.25rem;
+    color: var(--secondary-color);
+    transition: transform .25s ease;
 }
 
-@media only screen and (max-width: 450px) {
-  .jumbotron {
-    height: auto;
-    min-height: 100vh;
-    align-items: flex-start;
-    padding-top: 120px;
-    padding-bottom: 40px;
-  }
-  .showcase-detail{
-    margin-top: 0;
-  }
-  .name{
-    font-size: 25px !important;
-  }
-  .showcase-detail h2 {
-    text-align: center;
-  }
-  #wd {
-    font-size: 1.2rem;
-    letter-spacing: 2px;
-  }
-  .lead{
-    font-size: 0.9rem;
-    line-height: 1.7;
-    padding: 0 10px;
-  }
-
-.box{
-    margin-top: 10px;
-    width: 200px;
-    height: 250px;
+.hero-next:hover {
+    color: var(--text-color);
+    text-decoration: none;
+    transform: translate(-50%, 4px);
 }
 
-.box::before{
-    width: 200px;
-    height: 200px;
+@media (min-width: 992px) and (max-width: 1399.98px) {
+    #cube1 { left: 4%; }
+    #cube2 { right: 4%; }
+    #cube3 { left: 3%; bottom: 13%; }
+    #cube4 { right: 6%; }
 }
 
-.box::after{
-    width: 200px;
-    height: 200px;
+@media (max-width: 991.98px) {
+    .sm-logo {
+        max-width: calc(100vw - 7rem);
+    }
+
+    #showcase {
+        padding: 7rem 0 4.5rem;
+    }
+
+    .showcase-detail .name {
+        font-size: clamp(1.9rem, 10.1vw, 3.5rem);
+        margin-bottom: .85rem;
+    }
+
+    #wd {
+        font-size: clamp(.85rem, 4vw, 1.2rem);
+    }
+
+    .showcase-detail .lead {
+        margin: 1.3rem auto 1.5rem;
+        padding-inline: .5rem;
+        font-size: 1.05rem;
+        line-height: 1.6;
+    }
+
+    .showcase-profile .box {
+        width: min(56vw, 17rem);
+        margin-top: 1.75rem;
+    }
+
+    .hero-next { bottom: .7rem; }
+    #cube1, #cube2 { top: 7rem; }
+    #cube1 { left: 5%; }
+    #cube2 { right: 5%; }
 }
 
-.box .circle{
-    width: 200px;
-    height: 200px;
+@media (max-width: 767.98px) {
+    .cube { display: none; }
+    .hero-links {
+        --icon-size: 3.1rem;
+        --link-size: 8.6rem;
+        gap: .65rem;
+    }
+    .showcase-profile .box::before,
+    .showcase-profile .box::after { border-width: 4px; }
 }
 
-.box .circle img,
-.box img{
-    height: auto;
-}
+@media (prefers-reduced-motion: reduce) {
+    #showcase .cube, .showcase-profile .box { animation: none; }
+    #showcase a, #showcase span, .showcase-profile img { transition: none; }
 }
 
+/* Experience */
+#experience {
+    background: var(--primary-color);
+    color: var(--text-color);
+    padding: 5rem 0;
+    scroll-margin-top: 4.75rem;
+}
+
+.experience-heading {
+    display: flex;
+    align-items: center;
+    gap: clamp(.75rem, 3vw, 2rem);
+    margin-bottom: 3rem;
+}
+
+.experience-heading h2 {
+    font: 600 clamp(2rem, 4vw, 3rem) "Fraunces", serif;
+    margin: 0;
+}
+
+.experience-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--second-secondary);
+}
+
+.experience-heading a {
+    order: 1;
+    color: var(--secondary-color);
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+.experience-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.experience-timeline li {
+    display: grid;
+    grid-template-columns: max(24%, 12rem) 1fr;
+    position: relative;
+}
+
+.experience-timeline p {
+    margin: 0;
+    line-height: 1.65;
+    max-width: 46rem;
+}
+
+.experience-timeline .dates {
+    font-size: .95rem;
+}
+
+.experience-timeline .job {
+    position: relative;
+    padding: 0 0 2.5rem 2rem;
+}
+
+.experience-timeline li:last-child .job {
+    padding-bottom: 0;
+}
+
+.experience-timeline .job::before,
+.experience-timeline .job::after {
+    content: "";
+    position: absolute;
+    top: .8rem;
+    left: 0;
+}
+
+.experience-timeline li:not(:last-child) .job::before {
+    height: 100%;
+    width: 1px;
+    background: var(--second-secondary);
+}
+
+.experience-timeline .job::after {
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--secondary-color);
+    box-shadow: 0 0 0 5px var(--second-secondary);
+}
+
+.experience-timeline h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+}
+
+.experience-timeline .company {
+    margin-bottom: .55rem;
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.experience-timeline .company span {
+    font-weight: 400;
+    color: #53647a;
+    font-size: .9rem;
+}
+
+@media (min-width: 992px) {
+    .experience-timeline .company span::before {
+        content: "·";
+        margin: 0 .75rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .experience-timeline .company span {
+        display: block;
+    }
+}
+
+@media (max-width: 767.98px) {
+    #experience { padding: 3.5rem 0; }
+    .experience-heading { margin-bottom: 2rem; }
+    .experience-heading a { font-size: .8rem; }
+    .experience-timeline li { display: block; margin-left: .4rem; padding-left: 1.5rem; }
+    .experience-timeline .dates { margin-bottom: .45rem; }
+    .experience-timeline .job { position: static; padding-left: 0; }
+}
 
 /* Projects Section */
 .bg-projects{
@@ -966,7 +1071,7 @@ ul li a:hover:nth-child(4) {
         transform: translateY(0) rotateZ(0deg);
     }
     50% {
-        transform: translateY(100px) rotateZ(180deg);
+        transform: translateY(28px) rotateZ(180deg);
     }
     100% {
         transform: translateY(0) rotateZ(360deg);
