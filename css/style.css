@@ -76,6 +76,11 @@ a {
     text-align: center;
 }
 
+.hero-intro {
+    width: fit-content;
+    margin-inline: auto;
+}
+
 .showcase-detail .name {
     font-size: clamp(2rem, 5vw, 3.85rem);
     font-weight: 700;
@@ -98,12 +103,13 @@ a {
 }
 
 .showcase-detail .lead {
-    max-width: 29rem;
+    /* Let the name set the intro width. */
+    contain: inline-size;
     margin: 1.65rem auto 1.95rem;
     font-size: 1.14rem;
     line-height: 1.75;
     font-weight: 400;
-    text-wrap: balance;
+    text-wrap: pretty;
 }
 
 .showcase-detail strong {
@@ -317,7 +323,6 @@ a {
 
     .showcase-detail .lead {
         margin: 1.3rem auto 1.5rem;
-        padding-inline: .5rem;
         font-size: 1.05rem;
         line-height: 1.6;
     }
