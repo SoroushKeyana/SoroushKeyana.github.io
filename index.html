@@ -71,11 +71,43 @@
                     </div>
                     <div class="showcase-profile col-lg-6">
                         <div class="portrait-stage">
+                            <svg class="atom atom-back" viewBox="-175 -175 350 350" aria-hidden="true">
+                                <defs>
+                                    <ellipse id="electron-path" rx="165" ry="68" pathLength="1000"/>
+                                </defs>
+                                <g class="shell" transform="rotate(60)">
+                                    <use href="#electron-path"/>
+                                    <use class="electron" href="#electron-path"/>
+                                </g>
+                                <g class="shell" transform="rotate(-60)">
+                                    <use href="#electron-path"/>
+                                    <use class="electron" href="#electron-path"/>
+                                </g>
+                                <g class="equator">
+                                    <use href="#electron-path"/>
+                                    <use class="electron" href="#electron-path"/>
+                                </g>
+                            </svg>
                             <div class="box">
                                 <img id="profile-image" src="images/profile.png" alt="Soroush Keyana" width="454" height="550">
                                 <img id="profile-image-hover" src="images/profile hover.png" alt="" width="808" height="979">
                             </div>
-                            <div class="tech-orbit" role="img" aria-label="C#, Azure, Python and SQL Server">
+                            <svg class="atom atom-front" viewBox="-175 -175 350 350" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="orbit-light">
+                                        <stop stop-color="#4871ce"/>
+                                        <stop offset=".28" stop-color="#95d8ff"/>
+                                        <stop offset=".5" stop-color="#f2fbff"/>
+                                        <stop offset=".72" stop-color="#a9caff"/>
+                                        <stop offset="1" stop-color="#4871ce"/>
+                                    </linearGradient>
+                                </defs>
+                                <g class="equator">
+                                    <use href="#electron-path" stroke="url(#orbit-light)"/>
+                                    <use class="electron" href="#electron-path"/>
+                                </g>
+                            </svg>
+                            <div class="tech-orbit" role="img" aria-label="C#, Azure, JavaScript, Git, Python and SQL Server">
                                 <span class="skill" data-skill="C#">
                                     <svg viewBox="0 0 40 40" aria-hidden="true">
                                         <path fill="#8651c5" d="M20 1 37 10.5v19L20 39 3 29.5v-19Z"/>
@@ -90,6 +122,12 @@
                                         <path fill="#165da4" d="M13 24h19l6 12H28Z"/>
                                         <path fill="#23adf5" d="M14 4h13l11 32H26Z"/>
                                     </svg>
+                                </span>
+                                <span class="skill" data-skill="JavaScript">
+                                    <i class="fa-brands fa-js" aria-hidden="true"></i>
+                                </span>
+                                <span class="skill" data-skill="Git">
+                                    <i class="fa-brands fa-git-alt" aria-hidden="true"></i>
                                 </span>
                                 <span class="skill" data-skill="Python">
                                     <i class="fa-brands fa-python" aria-hidden="true"></i>
@@ -434,8 +472,14 @@
             document.addEventListener('DOMContentLoaded', function() {
                 const hero = document.getElementById('showcase');
                 const orbit = hero.querySelector('.tech-orbit');
-                const portrait = hero.querySelector('.box');
+                const portrait = hero.querySelector('.portrait-stage');
                 const motion = matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
+                const path = hero.querySelector('#electron-path');
+                const radius = path.rx.baseVal.value / path.ownerSVGElement.viewBox.baseVal.width;
+                const skills = Array.from(orbit.children, icon => {
+                    const angle = parseFloat(getComputedStyle(icon).getPropertyValue('--axis')) * Math.PI / 180;
+                    return { icon, cos: Math.cos(angle), sin: Math.sin(angle) };
+                });
 
                 let frame;
                 let pointer;
@@ -449,25 +493,23 @@
                     const tiltX = x / bounds.width - .5;
                     const tiltY = y / bounds.height - .5;
 
-                    // Measure the resting positions so a moving icon never chases itself.
-                    const reach = ring.width * .65;
-                    const offsets = Array.from(orbit.children, icon => ({
-                        icon,
-                        dx: pointer.clientX - ring.left - icon.offsetLeft - icon.offsetWidth / 2,
-                        dy: pointer.clientY - ring.top - icon.offsetTop - icon.offsetHeight / 2
-                    }));
+                    // Work in orbit coordinates, independent of screen size.
+                    const px = (pointer.clientX - ring.left) / ring.width - .5;
+                    const py = (pointer.clientY - ring.top) / ring.height - .5;
 
                     hero.style.setProperty('--spot-x', x + 'px');
                     hero.style.setProperty('--spot-y', y + 'px');
                     hero.classList.add('tracking');
-                    portrait.style.translate = `${tiltX * 12}px ${tiltY * 10}px`;
-                    for (const { icon, dx, dy } of offsets) {
-                        // Follow closely nearby, then ease back toward the orbit at a distance.
-                        const distance = Math.hypot(dx, dy) / reach;
-                        const pull = .82 / (1 + 6 * distance ** 2);
-                        icon.style.translate = `${dx * pull}px ${dy * pull}px`;
-                        icon.style.scale = 1 + pull * .26;
-                        icon.classList.toggle('nearby', distance < .38);
+                    portrait.style.setProperty('--tilt', `${tiltX * 12}px ${tiltY * 10}px`);
+                    for (const { icon, cos, sin } of skills) {
+                        // Only the component along the tangent moves the icon.
+                        const tangent = py * cos - px * sin;
+                        const distance = Math.hypot(px * cos + py * sin - radius, tangent);
+                        const pull = 1 / (1 + 18 * distance ** 2);
+                        const travel = 32 * Math.tanh(tangent * 8) * pull;
+                        icon.style.setProperty('--travel', travel + 'deg');
+                        icon.style.scale = 1 + pull * .18;
+                        icon.classList.toggle('nearby', distance < .18);
                     }
                 }
 
@@ -475,10 +517,10 @@
                     cancelAnimationFrame(frame);
                     frame = null;
                     hero.classList.remove('tracking');
-                    portrait.style.translate = '';
+                    portrait.style.removeProperty('--tilt');
                     for (const icon of orbit.children) {
                         icon.classList.remove('nearby');
-                        icon.style.translate = '';
+                        icon.style.removeProperty('--travel');
                         icon.style.scale = '';
                     }
                 }

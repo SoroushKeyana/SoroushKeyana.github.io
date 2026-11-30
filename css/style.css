@@ -222,8 +222,9 @@ a {
 
 .portrait-stage {
     position: relative;
-    width: min(71%, 24rem);
-    margin-inline: auto;
+    /* Leave room for the side icons at Bootstrap's container breakpoints. */
+    width: min(61%, 20.5rem, calc(50vw - 50% - 1rem));
+    margin: 4rem auto;
     isolation: isolate;
 }
 
@@ -233,27 +234,23 @@ a {
     aspect-ratio: 454 / 550;
     overflow: hidden;
     border-radius: 0 0 50% 50% / 0 0 41.27% 41.27%;
+    box-shadow: 0 18px 22px -16px #243f874d;
+    translate: var(--tilt, 0 0);
     transition: translate .5s ease-out;
 }
 
-.showcase-profile .box::before,
-.showcase-profile .box::after {
+.showcase-profile .box::before {
     content: "";
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
     aspect-ratio: 1;
-    border: 5px solid var(--text-color);
     border-radius: 50%;
-}
-
-.showcase-profile .box::before {
-    background: linear-gradient(145deg, #fcfdff 10%, #e1ecff 50%, #a4bcff);
-}
-
-.showcase-profile .box::after {
-    border-top-color: transparent;
+    background:
+        radial-gradient(ellipse at 28% 14%, #fff9, transparent 55%),
+        linear-gradient(145deg, #dcecff, #abcafa 55%, #a7a8ee);
+    box-shadow: inset 0 0 22px #ffffff70;
 }
 
 .showcase-profile img {
@@ -277,32 +274,85 @@ a {
     opacity: 1;
 }
 
-/* The orbit shares the center of the portrait's circular crop. */
-.portrait-stage::before,
+/* The paths and icons share the portrait circle's center. */
+.atom,
 .tech-orbit {
     position: absolute;
-    left: -10%;
-    bottom: -10%;
-    width: 120%;
+    left: -37.5%;
+    bottom: 0;
+    width: 175%;
+    translate: 0 21.43%;
     aspect-ratio: 1;
-    border-radius: 50%;
     pointer-events: none;
 }
 
-.portrait-stage::before {
-    content: "";
-    z-index: -1;
-    border: 1px solid #5272c14d;
-    background: radial-gradient(circle, #5a79d840 45%, transparent 70%);
-    box-shadow: 0 0 0 1rem #ffffff20, inset 0 0 0 .65rem #ffffff25;
+.atom {
+    rotate: -10deg;
+    fill: none;
+    stroke: #5279d6;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+}
+
+.atom-back {
+    background: radial-gradient(circle, #5b7ad945 27%, transparent 65%);
+}
+
+.atom-front {
+    filter: drop-shadow(0 0 3px #81c9ff);
+}
+
+.shell:nth-of-type(2) {
+    stroke: #8374d7;
+}
+
+/* Split the same orbit into a rear and a foreground pass. */
+.atom-back .equator { clip-path: inset(0 0 50%); }
+.atom-front .equator { clip-path: inset(50% 0 0); }
+
+.electron {
+    stroke: #295fea;
+    stroke-width: 7;
+    stroke-dasharray: 1 999;
+    stroke-dashoffset: -120;
+    filter: drop-shadow(0 0 3px #689bff);
+}
+
+.shell:nth-of-type(2) .electron {
+    stroke: #794adb;
+    stroke-dashoffset: -545;
+}
+
+.equator .electron {
+    stroke: #348fff;
+    stroke-dashoffset: -45;
+}
+
+/* Interpolate angles instead of straight lines between points on the ellipse. */
+@property --travel {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@property --drift {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
 }
 
 .tech-orbit .skill {
+    --phase: calc(var(--travel) + var(--drift));
+    /* Match the SVG ellipse radii in its 350-unit viewBox. */
+    --x: calc(100% * 165 / 350 * cos(var(--phase)));
+    --y: calc(100% * 68 / 350 * sin(var(--phase)));
     position: absolute;
+    left: calc(50% + var(--x) * cos(var(--axis)) - var(--y) * sin(var(--axis)));
+    top: calc(50% + var(--x) * sin(var(--axis)) + var(--y) * cos(var(--axis)));
     display: grid;
     place-items: center;
-    width: 14%;
-    margin: -7%;
+    width: 11.5%;
+    margin: -5.75%;
     aspect-ratio: 1;
     border: 1px solid white;
     border-radius: 28%;
@@ -310,7 +360,7 @@ a {
     box-shadow: 0 10px 24px #22448924, 0 2px 4px #22448914;
     font-size: clamp(1.75rem, 2.7vw, 2.3rem);
     rotate: var(--angle);
-    transition: translate .26s cubic-bezier(.22, .85, .35, 1.15), scale .22s ease-out, rotate .22s, box-shadow .22s;
+    transition: --travel .26s cubic-bezier(.22, .85, .35, 1.15), scale .22s ease-out, rotate .22s, box-shadow .22s;
 }
 
 .skill svg {
@@ -343,38 +393,62 @@ a {
     transform: translateY(0);
 }
 
-/* Keep labels inside the viewport when the pointer pulls a tile outward. */
-@media (max-width: 420px), (min-width: 992px) and (max-width: 1050px) {
-    .skill:nth-child(odd)::after { left: 0; }
-    .skill:nth-child(even)::after { right: 0; }
+/* Keep the lower labels above the fold when a tile follows the pointer. */
+@media (max-height: 820px), (max-width: 991.98px) {
+    .skill:nth-last-child(-n+2)::after {
+        top: auto;
+        bottom: calc(100% + .5rem);
+    }
 }
 
 .skill[data-skill="C#"] {
-    left: 9%;
-    top: 21%;
+    --axis: 230deg;
     --angle: -12deg;
 }
 
 .skill[data-skill="Azure"] {
-    left: 86%;
-    top: 15%;
+    --axis: -70deg;
     --angle: 10deg;
 }
 
+.skill[data-skill="JavaScript"] {
+    --axis: 170deg;
+    --angle: 7deg;
+    color: #edb310;
+}
+
+.skill[data-skill="JavaScript"]::after { left: 0; }
+
+.skill[data-skill="Git"] {
+    --axis: -10deg;
+    --angle: -7deg;
+    color: #eb5037;
+}
+
 .skill[data-skill="Python"] {
-    left: 6%;
-    top: 74%;
+    --axis: 110deg;
     color: #325b99;
     --angle: 9deg;
 }
 
 .skill[data-skill="SQL Server"] {
-    left: 95%;
-    top: 72%;
+    --axis: 50deg;
     --angle: -9deg;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .electron {
+        animation: revolve 9s linear infinite;
+    }
+    .shell:nth-of-type(2) .electron {
+        animation-duration: 12s;
+        animation-direction: reverse;
+        animation-delay: -4s;
+    }
+    .equator .electron {
+        animation-duration: 7s;
+        animation-delay: -1s;
+    }
     .tech-orbit .skill {
         animation: drift 5s ease-in-out infinite;
     }
@@ -382,8 +456,14 @@ a {
     .skill:nth-child(3) { animation-delay: -1.3s; }
 }
 
+@keyframes revolve {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -1000; }
+}
+
 @keyframes drift {
-    50% { transform: translateY(-12%); }
+    0%, 100% { --drift: -4deg; }
+    50% { --drift: 4deg; }
 }
 
 .hero-next {
@@ -431,9 +511,8 @@ a {
     }
 
     .portrait-stage {
-        width: min(56vw, 17rem);
-        margin-top: 2.25rem;
-        margin-bottom: 2rem;
+        width: min(50vw, 15rem);
+        margin-block: 4rem 3.5rem;
     }
 
     .tech-orbit .skill { font-size: min(5.8vw, 1.65rem); }
@@ -447,8 +526,6 @@ a {
         --link-size: 8.6rem;
         gap: .65rem;
     }
-    .showcase-profile .box::before,
-    .showcase-profile .box::after { border-width: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
