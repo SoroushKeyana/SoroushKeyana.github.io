@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 380">
+  <defs>
+    <linearGradient id="wood" x2=".9" y2=".3">
+      <stop stop-color="#9a3e22"/><stop offset=".43" stop-color="#713024"/><stop offset="1" stop-color="#31172a"/>
+    </linearGradient>
+    <linearGradient id="cedar" x2="1" y2=".3">
+      <stop stop-color="#ffdb82"/><stop offset=".48" stop-color="#f9b54b"/><stop offset="1" stop-color="#db6e35"/>
+    </linearGradient>
+    <pattern id="grain" width="6" height="100" patternUnits="userSpaceOnUse">
+      <path d="M1 0v100M3 0v100" stroke="#a83716" stroke-width=".45"/>
+    </pattern>
+    <path id="body" d="M80 172c-40-11-73 12-54 52 11 23 10 30-7 49-30 34-17 100 61 100s91-66 61-100c-17-19-18-26-7-49 19-40-14-63-54-52"/>
+  </defs>
+  <use href="#body" x="8" y="3" fill="url(#wood)"/>
+  <use href="#body" fill="url(#cedar)" stroke="#351d2b" stroke-width="5"/>
+  <use href="#body" fill="url(#grain)" opacity=".32"/>
+  <use href="#body" fill="none" stroke="#ffe39c" stroke-width="1.4"/>
+  <circle cx="80" cy="246" r="33" fill="#922f20" stroke="#331824" stroke-width="2"/>
+  <circle cx="80" cy="246" r="29" fill="#291622" stroke="#ffcb70" stroke-width="4" stroke-dasharray="2 2"/>
+  <circle cx="80" cy="246" r="25" fill="#180e1d" stroke="#ffe18c" stroke-width="2"/>
+  <path fill="url(#wood)" d="M36 303h88v18H36z"/>
+  <path fill="#fff7d2" d="M59 307h42v4H59z"/>
+  <path fill="#3b2030" stroke="#7f3e27" stroke-width="3" d="M69 52h22l4 166H65z"/>
+  <path stroke="#e4be89" stroke-width="1.3" d="M68 73h24m-24 16h24m-24 15h24m-24 14h24m-24 13h24m-24 12h24m-25 11h26m-26 10h26m-26 10h26m-26 9h26m-26 8h26m-27 8h28m-28 7h28m-28 6h28"/>
+  <path stroke="#ffe0ab" stroke-width="4" d="M58 15h44M58 30h44M58 45h44"/>
+  <path fill="url(#wood)" d="M68 58l-5-53 10 1 7-5 7 5 10-1-5 53z"/>
+  <path stroke="#251324" stroke-width="6" stroke-linecap="round" d="M71 14l3 29m15-29-3 29"/>
+  <path stroke="#ffefa4" stroke-width="4" d="M68 57h24"/>
+  <path stroke="#fff1cc" opacity=".9" stroke-width=".95" d="M71 14v43l-5 258m6-285 3 27-3 258m2-272 4 14-1 258m9-272-4 14 1 258m5-285-3 27 3 258m1-301v43l5 258"/>
+</svg>

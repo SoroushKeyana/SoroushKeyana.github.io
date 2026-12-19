@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 128" fill="#13294d">
+  <defs>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#b9c9f3" stop-opacity="0"/>
+      <stop offset=".74" stop-color="#aeafe2"/>
+      <stop offset="1" stop-color="#f8c3ad"/>
+    </linearGradient>
+    <pattern id="windows" width="69" height="23" patternUnits="userSpaceOnUse">
+      <path fill="#3e5580" d="M0 0h4v6H0zm10 0h4v6h-4zm20 0h4v6h-4zm20 0h4v6h-4zM10 11h4v6h-4zm10 0h4v6h-4zm20 0h4v6h-4z"/>
+      <path fill="#ffcf88" d="M20 0h4v6h-4zm20 0h4v6h-4zM0 11h4v6H0zm30 0h4v6h-4zm30 0h4v6h-4z"/>
+    </pattern>
+    <g id="block">
+      <path d="M0 70h10V59l17-14 17 14v10h6V55h9V43h4v12h17l9 13h8v-7l13-14 15 14v13h14V60h16v6h8v-9h29v12h8v59H0z"/>
+    </g>
+    <g id="houses">
+      <path d="M0 128V84l15-14 16 14v-7h4v-6h5v-6h6v-8h5v8h6v6h5v6h5v10h6v-7l15-10 15 10v-8h5V61h4v11h17l7 10v46Z"/>
+      <path fill="url(#windows)" d="M6 88h21v28H6zm31-8h24v36H37zm42 7h20v29H79zm30-6h21v35h-21z"/>
+    </g>
+    <path id="gull" fill="none" stroke="#647fba" stroke-width="1.7" stroke-linecap="round" d="M0 0q6-1 10 5 2-6 10-7"/>
+    <path id="light" fill="#ffd28a" d="M0 0h3v7H0z"/>
+  </defs>
+  <path fill="url(#haze)" d="M0 12h1440v116H0z"/>
+  <g fill="#929fd3">
+    <use href="#block"/><use href="#block" x="195" y="12"/><use href="#block" x="380"/>
+    <use href="#block" x="573" y="23"/><use href="#block" x="770" y="14"/>
+    <use href="#block" x="958"/><use href="#block" x="1155" y="12"/><use href="#block" x="1348"/>
+    <path d="M387 72V48l6-6 5-24 5 24 6 6v24zm515 7V53h5l4-17 4 17h5v26z"/>
+  </g>
+  <g fill="#51669d">
+    <use href="#block" x="-54" y="15"/><use href="#block" x="141" y="19"/>
+    <use href="#block" x="330" y="22"/><use href="#block" x="501" y="35"/>
+    <use href="#block" x="700" y="33"/><use href="#block" x="885" y="24"/>
+    <use href="#block" x="1080" y="17"/><use href="#block" x="1275"/>
+    <path d="M1013 80V52q0-12 11-13l3-14 3 14q11 1 11 13v28z"/>
+  </g>
+  <use href="#gull" x="485" y="41"/>
+  <use href="#gull" transform="translate(513 31) scale(.7)"/>
+  <use href="#gull" transform="translate(535 39) scale(.52)"/>
+  <!-- City Hall and the three crowns -->
+  <path d="M0 128V71h58v-7h69l12 13h38V40l4-5V23l7-4 4-9 4 9 7 4v12l4 5v42h49v46z"/>
+  <path fill="#d69c5c" d="M184 6l2 1 2-2 2 2 2-1-1 4h-6zm9 0 2 1 2-2 2 2 2-1-1 4h-6zm-5-6 2 1 2-1 2 1 2-1-1 4h-6z"/>
+  <path stroke="#ffe2aa" stroke-width="3" d="M186 26v8m6-8v8m6-8v8"/>
+  <path fill="#364b74" d="M192 42h12v39h-12z"/>
+  <path fill="url(#windows)" d="M0 82h130v24H0zm143 1h28v23h-28zm69 5h32v20h-32z"/>
+  <use href="#light" x="184" y="47"/><use href="#light" x="190" y="47"/>
+  <use href="#houses" x="235" y="10"/><use href="#houses" x="370" y="23"/>
+  <!-- Bridge -->
+  <path d="M450 127V96h540v31h-38a44 22 0 0 0-88 0h-24a60 25 0 0 0-120 0h-18a60 25 0 0 0-120 0h-24a44 22 0 0 0-88 0z"/>
+  <path stroke="#13294d" stroke-width="1.6" d="M488 90h500m-497 4h480"/>
+  <path stroke="#13294d" stroke-width="9" stroke-dasharray="2 12" d="M492 94h472"/>
+  <path stroke="#13294d" stroke-width="17" stroke-dasharray="2 68" d="M500 89h426"/>
+  <path stroke="#fff1bc" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 69.9" d="M501 80h426"/>
+  <!-- Old Town -->
+  <path d="M950 128V93h35V81h57v47zm156 0V72l8-5 5-41 4 33 8-12 7-44 7 44 8 12 4-33 5 41 8 5v56z"/>
+  <circle cx="1138" cy="69" r="5" fill="#ffd78d"/>
+  <use href="#houses" x="977" y="14"/><use href="#houses" x="1109" y="23"/>
+  <use href="#houses" x="1238"/><use href="#houses" x="1371" y="9"/>
+  <path d="M1311 87V53h4V39h4l5-18 5 18h4v14h4v34z"/>
+  <use href="#light" x="1319" y="45"/><use href="#light" x="1326" y="45"/>
+  <path d="M0 119h1440v9H0z"/>
+</svg>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 520" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#142753"/><stop offset=".36" stop-color="#354c9f"/>
+      <stop offset=".64" stop-color="#917ec8"/><stop offset=".83" stop-color="#ffa99b"/>
+      <stop offset="1" stop-color="#ffda99"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#fda69d"/><stop offset=".18" stop-color="#9686cc"/>
+      <stop offset=".66" stop-color="#495ca8"/><stop offset="1" stop-color="#1d3369"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffdcaa" stop-opacity=".68"/><stop offset="1" stop-color="#ddd5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frame" x2=".92" y2=".36">
+      <stop stop-color="white"/><stop offset=".72" stop-color="#e7eeff"/><stop offset="1" stop-color="#b3c5ed"/>
+    </linearGradient>
+    <linearGradient id="pot">
+      <stop stop-color="#fff1c4"/><stop offset=".55" stop-color="#e6955d"/><stop offset="1" stop-color="#984339"/>
+    </linearGradient>
+    <linearGradient id="leaves" x2="1" y2=".7">
+      <stop stop-color="#59c7c3"/><stop offset=".6" stop-color="#206782"/><stop offset="1" stop-color="#183764"/>
+    </linearGradient>
+    <pattern id="windows" width="14" height="21" patternUnits="userSpaceOnUse">
+      <rect width="4" height="7" rx=".8" fill="#ffd781"/>
+      <path d="M8 0h4v7H8zM0 11h4v7H0z" fill="#152750" opacity=".68"/>
+      <path d="M8 11h4v7H8z" fill="#ffac76"/>
+    </pattern>
+    <path id="star" d="M0-8Q.5-.7 6 0 .5.7 0 8-.5.7-6 0-.5-.7 0-8" fill="#fff6cf"/>
+    <path id="arch" d="M78 450V220a192 192 0 0 1 384 0v230Z"/>
+    <clipPath id="view"><use href="#arch"/></clipPath>
+    <path id="house" d="M0 0h31v44H0z" fill="url(#windows)"/>
+    <path id="leaf" d="M0 0Q-20-16-2-43Q17-17 0 0" fill="url(#leaves)"/>
+    <style>
+      @media (prefers-reduced-motion:no-preference) {
+        .sparkles {animation:sparkle 3s ease-in-out infinite alternate}
+        .reflection {animation:ripple 4s ease-in-out infinite alternate}
+        .boat {animation:bob 4s ease-in-out infinite alternate}
+      }
+      @keyframes sparkle {to{opacity:.32}}
+      @keyframes ripple {to{transform:translateX(6px);opacity:.5}}
+      @keyframes bob {to{transform:translate(4px,-2px)}}
+    </style>
+  </defs>
+  <!-- Inset window and the sky above the waterfront -->
+  <use href="#arch" stroke="#a0b6e6" stroke-width="32" transform="translate(3 3)"/>
+  <use href="#arch" stroke="url(#frame)" stroke-width="32"/>
+  <use href="#arch" stroke="#647fc2" stroke-width="6"/>
+  <g clip-path="url(#view)">
+    <path fill="url(#sky)" d="M70 26h396v321H70z"/>
+    <circle cx="320" cy="126" r="100" fill="url(#glow)"/>
+    <circle cx="320" cy="126" r="30" fill="#fff0be"/>
+    <path fill="#ffffec" opacity=".32" d="M300 106a30 30 0 0 0 39 45 30 30 0 1 1-39-45"/>
+    <g stroke="#fff4de" stroke-width="2.3" stroke-linecap="round" stroke-dasharray=".1 28 .1 51 .1 34 .1 19 .1 60">
+      <path d="M137 129l231-61M135 167l282-49M175 90l203 4M227 55l66 1M154 144l278 54M115 183l76 3"/>
+    </g>
+    <g class="sparkles">
+      <use href="#star" x="184" y="99"/><use href="#star" x="267" y="73"/>
+      <use href="#star" x="246" y="159"/><use href="#star" x="395" y="133"/>
+    </g>
+    <use href="#star" x="141" y="145"/><use href="#star" x="368" y="171"/>
+    <path d="M167 151q24-16 70-33" stroke="#fff3ce" stroke-linecap="round" opacity=".58"/>
+    <circle cx="167" cy="151" r="2" fill="#fffadf"/>
+    <g fill="#ffd5c9" opacity=".4">
+      <path d="M68 187q24-16 53-7 22-1 29 8l52 3H68zm260 0q41-3 59-12 18-8 38-1l37 3v11zM194 230q22-9 39-6 12-7 30 4l56 4zM83 218l88-5 14 5zm223-16 170-4v5z"/>
+      <path d="M256 148h84l46-4-93 1zM81 251l122-6-48 6zm185 7 121-6-20 6z"/>
+    </g>
+    <path fill="#9b7097" d="M75 270l45 3 8-11h20l10 9h38l8-10h10l8 9h16v-10h7v-8h4v8h5v10h36l7-7h13v-14l6-20 4 19v18h15l21-5 24 12 48-11 50 9v64H75z"/>
+    <!-- City hall, old town roofs and church spire -->
+    <path fill="#39417f" d="M80 260h86l10-14 18 17h27l9 12h44l14 14h26l6-10h23l12 8 22-14h16l12 10h65v50H80z"/>
+    <path fill="#a4555b" d="M111 265h106v61H111z"/>
+    <path fill="#213363" d="M110 265l9-14h89l12 14z"/>
+    <path stroke="#ffcd84" stroke-dasharray="4 5" stroke-width="11" d="M117 280h92m-87 21h89"/>
+    <path fill="#b96356" d="M166 323V213h33v110z"/>
+    <path fill="#663757" d="M183 213h16v110h-16z"/>
+    <path stroke="#f9b078" stroke-width="3" d="M172 221v20m6-20v20m10-20v20m5-20v20"/>
+    <path fill="#1f365a" d="M161 215l7-10v-15l7-5 7-13 8 13 7 5v15l6 10zm21-53 1 13h-2z"/>
+    <path stroke="#ffdb85" stroke-width="3" d="M173 195v9m6-9v9m6-9v9m6-9v9"/>
+    <path fill="#ffcb77" d="M176 164l3 2 3-4 3 4 3-2-1 6h-10z"/>
+    <path fill="#223361" d="M342 302v-44l5-10 6-37 2-21 2 21 6 37 6 10v44zm-6-42 5-27 4 27zm29 0 4-27 4 27z"/>
+    <circle cx="355" cy="263" r="5" fill="#ffdb8b"/>
+    <path fill="#eea46e" d="M211 284h34v43h-34zM307 285h33v42h-33zM386 270h34v57h-34z"/>
+    <path fill="#b75f67" d="M245 277h29v50h-29zM340 280h46v47h-46zM420 263h44v64h-44z"/>
+    <path fill="#55619b" d="M274 294h33v33h-33z"/>
+    <path fill="#222e61" d="M204 284l10-12h25l7 12zm39-7 16-18 17 18zm27 17 10-12h23l6 12zm34-9 19-18 18 18zm33-5 13-11h25l15 11zm47-10 19-18 18 18zm35-7 12-14h25l9 14z"/>
+    <use href="#house" x="213" y="285"/><use href="#house" x="246" y="278"/>
+    <use href="#house" x="276" y="295"/><use href="#house" x="308" y="286"/>
+    <use href="#house" x="346" y="281"/><use href="#house" x="388" y="272"/>
+    <use href="#house" x="425" y="265"/>
+    <path fill="#172957" d="M72 318h400v14H72z"/>
+    <path stroke="#ffe0a5" stroke-linecap="round" stroke-dasharray="1 15" stroke-width="3" d="M72 318h400"/>
+    <!-- Reflections and a small boat -->
+    <path fill="url(#sea)" d="M73 330h400v125H73z"/>
+    <path fill="#293678" opacity=".6" d="M76 330h140l-20 11 13 8-25 4 17 6-18 15-3 17-13-18 9-6-16-3 5-16-92-6zm212 0h182v38l-50-2-12-10 12-9-54-1-14 25-4-15-14-5 10-11z"/>
+    <g stroke-linecap="round" stroke-width="2">
+      <path stroke="#a3c7ff" d="M99 352h49m-3 41h51m3-15h24m-53 33h100m-49-52h17m20 23h20m9 27h34m-3-34h71m-3-26h21m-33 14h31m29-25h27m-179 86h60m-106 3h18"/>
+      <path class="reflection" stroke="#ffda9a" d="M149 335h45m-35 7h28m-32 8h17m0 6h15m-18 7h6m44-30h45m-33 6h11m21-1h9m-24 7h18m5 7h8m-21 12h7m24-30h32m18 3h32m-54 2h15m-28 4h24m7 3h13m-23 6h15m-28 4h14m-15 6h25m-16 5h6m-6 13h14m-21 8h15m78-49h33m-43 7h12"/>
+    </g>
+    <g class="boat">
+      <path fill="#192853" d="M219 383h62l-10 8h-43z"/>
+      <path fill="#fff2cc" d="M249 337v43h-30q22-24 30-43"/>
+      <path fill="#f9b581" d="M253 349l24 31h-24z"/>
+      <path stroke="#172655" stroke-width="1.7" d="M251 333v51"/>
+    </g>
+  </g>
+  <!-- Sill, books and plant -->
+  <rect x="43" y="447" width="454" height="16" rx="6" fill="#7086bc"/>
+  <rect x="43" y="445" width="454" height="10" rx="5" fill="#fffafa"/>
+  <path fill="#47609d" opacity=".24" d="M307 444h165l21 6H289z"/>
+  <path fill="#fbe0af" stroke="#29316c" stroke-width="5" d="M484 443H334a9 9 0 0 1 0-18h150"/>
+  <path fill="#ffe8bc" stroke="#b35140" stroke-width="4" d="M307 424h142a8 8 0 0 0 0-16H307"/>
+  <path fill="#f9d69f" stroke="#314988" stroke-width="4" d="M476 407H350a7 7 0 0 1 0-14h126"/>
+  <path stroke="#c89b76" d="M350 400h120m-130 33h141m-168-17h125"/>
+  <path fill="#c0524f" d="M373 399h12v22l-6-5-6 5z"/>
+  <path stroke="#193d61" stroke-width="3" d="M424 355q-7-49-55-61m57 58q-1-43 56-64m-58 62q6-42-2-92"/>
+  <use href="#leaf" transform="translate(421 342) rotate(-63) scale(1.2)"/>
+  <use href="#leaf" transform="translate(410 318) rotate(-77)"/>
+  <use href="#leaf" transform="translate(425 311) rotate(-28)"/>
+  <use href="#leaf" transform="translate(425 299) rotate(4) scale(1.3)"/>
+  <use href="#leaf" transform="translate(431 327) rotate(33) scale(1.35)"/>
+  <use href="#leaf" transform="translate(443 309) rotate(64) scale(1.18)"/>
+  <use href="#leaf" transform="translate(428 344) rotate(82) scale(1.15)"/>
+  <path fill="url(#pot)" d="M395 346h62l-10 41q-1 4-6 4h-30q-5 0-6-4z"/>
+  <rect x="392" y="340" width="68" height="11" rx="4" fill="url(#pot)"/>
+  <path stroke="#fff3c5" stroke-width="3" opacity=".6" d="M400 366h52m-51 6h49"/>
+</svg>
