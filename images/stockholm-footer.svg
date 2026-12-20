@@ -1,10 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 128" fill="#13294d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 1440 144" preserveAspectRatio="none" fill="#13294d">
+  <style>
+    /* Keep both landmarks visible when the panorama is narrow. */
+    @media (max-aspect-ratio: 8/1) {
+      #citadel { transform: translateX(-82px) scaleX(1.38); }
+      #sun { transform: translateX(-37px) scaleX(1.38); }
+      #stockholm { transform: translateX(-444px) scaleX(1.37); }
+    }
+    @media (max-aspect-ratio: 6/1) {
+      #citadel { transform: translateX(-144px) scaleX(1.95); }
+      #sun { transform: translateX(-121px) scaleX(2); }
+      #stockholm { transform: translateX(-975px) scaleX(1.8); }
+      #kite { transform: translate(92px,-5px) scaleX(1.5); }
+      #gulls { display: none; }
+    }
+  </style>
   <defs>
     <linearGradient id="haze" x2="0" y2="1">
-      <stop stop-color="#b9c9f3" stop-opacity="0"/>
-      <stop offset=".74" stop-color="#aeafe2"/>
-      <stop offset="1" stop-color="#f8c3ad"/>
+      <stop stop-color="#bbbaf0" stop-opacity="0"/>
+      <stop offset=".49" stop-color="#cbbee9"/>
+      <stop offset=".8" stop-color="#ffceac"/>
     </linearGradient>
+    <radialGradient id="sunset">
+      <stop stop-color="#ffedc5"/>
+      <stop offset="1" stop-color="#ffbc91" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone">
+      <stop stop-color="#12284c"/>
+      <stop offset=".6" stop-color="#263d68"/>
+      <stop offset="1" stop-color="#485587"/>
+    </linearGradient>
+    <g id="bastion">
+      <path d="M-19 78 -14 2Q0-3 14 2L19 78Z" fill="url(#stone)" stroke="#13294d" stroke-width="2"/>
+      <path d="M-15 10Q0 6 15 10M-16 29Q0 24 16 29" fill="none" stroke="#516597" stroke-width="3"/>
+      <path d="M-14 17 -8 12 -2 17 4 12 10 17 14 13" fill="none" stroke="#ffce85" stroke-width="2.5"/>
+      <path d="M-9 37v6m8-7v6m8-5v6" stroke="#ffdb8d" stroke-width="3"/>
+    </g>
     <pattern id="windows" width="69" height="23" patternUnits="userSpaceOnUse">
       <path fill="#3e5580" d="M0 0h4v6H0zm10 0h4v6h-4zm20 0h4v6h-4zm20 0h4v6h-4zM10 11h4v6h-4zm10 0h4v6h-4zm20 0h4v6h-4z"/>
       <path fill="#ffcf88" d="M20 0h4v6h-4zm20 0h4v6h-4zM0 11h4v6H0zm30 0h4v6h-4zm30 0h4v6h-4z"/>
@@ -19,12 +49,15 @@
     <path id="gull" fill="none" stroke="#647fba" stroke-width="1.7" stroke-linecap="round" d="M0 0q6-1 10 5 2-6 10-7"/>
     <path id="light" fill="#ffd28a" d="M0 0h3v7H0z"/>
   </defs>
-  <path fill="url(#haze)" d="M0 12h1440v116H0z"/>
+  <path fill="url(#haze)" d="M0-15h1440v143H0z"/>
+  <ellipse cx="288" cy="72" rx="310" ry="81" fill="url(#sunset)"/>
+  <circle id="sun" cx="298" cy="60" r="32" fill="#fff1bc"/>
+  <path fill="#ad91b8" d="M0 46L60 23l44 16 27-9 72 33 32-12 77 21 41-21 25 6 45-23 23 10 22-4 108 60H0Z"/>
+  <path fill="#736894" d="M0 67L90 43l66 22 63-4 50 24 55-17 42 13 77-25 98 18 63 42H0Z"/>
   <g fill="#929fd3">
-    <use href="#block"/><use href="#block" x="195" y="12"/><use href="#block" x="380"/>
-    <use href="#block" x="573" y="23"/><use href="#block" x="770" y="14"/>
+    <use href="#block" x="526" y="30"/><use href="#block" x="720" y="14"/>
     <use href="#block" x="958"/><use href="#block" x="1155" y="12"/><use href="#block" x="1348"/>
-    <path d="M387 72V48l6-6 5-24 5 24 6 6v24zm515 7V53h5l4-17 4 17h5v26z"/>
+    <path d="M902 79V53h5l4-17 4 17h5v26z"/>
   </g>
   <g fill="#51669d">
     <use href="#block" x="-54" y="15"/><use href="#block" x="141" y="19"/>
@@ -33,17 +66,31 @@
     <use href="#block" x="1080" y="17"/><use href="#block" x="1275"/>
     <path d="M1013 80V52q0-12 11-13l3-14 3 14q11 1 11 13v28z"/>
   </g>
-  <use href="#gull" x="485" y="41"/>
-  <use href="#gull" transform="translate(513 31) scale(.7)"/>
-  <use href="#gull" transform="translate(535 39) scale(.52)"/>
-  <!-- City Hall and the three crowns -->
-  <path d="M0 128V71h58v-7h69l12 13h38V40l4-5V23l7-4 4-9 4 9 7 4v12l4 5v42h49v46z"/>
-  <path fill="#d69c5c" d="M184 6l2 1 2-2 2 2 2-1-1 4h-6zm9 0 2 1 2-2 2 2 2-1-1 4h-6zm-5-6 2 1 2-1 2 1 2-1-1 4h-6z"/>
-  <path stroke="#ffe2aa" stroke-width="3" d="M186 26v8m6-8v8m6-8v8"/>
-  <path fill="#364b74" d="M192 42h12v39h-12z"/>
-  <path fill="url(#windows)" d="M0 82h130v24H0zm143 1h28v23h-28zm69 5h32v20h-32z"/>
-  <use href="#light" x="184" y="47"/><use href="#light" x="190" y="47"/>
-  <use href="#houses" x="235" y="10"/><use href="#houses" x="370" y="23"/>
+  <g id="gulls">
+    <use href="#gull" x="849" y="30"/>
+    <use href="#gull" transform="translate(876 18) scale(.7)"/>
+    <use href="#gull" transform="translate(896 27) scale(.52)"/>
+  </g>
+  <g id="kite">
+    <path d="M309 94Q327 65 321 48T339 7" stroke="#9976a1" stroke-width="1.5" fill="none"/>
+    <path d="M341-7L351 8L335 20L328 2Z" fill="#cd4960"/>
+    <path d="M328 2L341-7L335 20Z" fill="#f88544"/>
+    <path d="M328 2L340 1L351 8L337 8Z" fill="#ffd26c"/>
+    <path d="M321 24L330 32L330 25L319 30Z" fill="#d94b55"/>
+  </g>
+  <!-- The Arg of Herat -->
+  <g id="citadel">
+    <path d="M0 79H84V55L197 19L306 61V79H313V123H0Z"/>
+    <path fill="#394871" d="M197 19L306 61V99L197 75Z"/>
+    <path d="M85 62L197 28L296 65" stroke="#ecad73" stroke-width="5" stroke-dasharray="3 7" fill="none"/>
+    <path fill="url(#windows)" d="M118 66H169V97H118ZM226 61H268V91H226Z"/>
+    <use href="#bastion" transform="translate(103 44) scale(.95)"/>
+    <use href="#bastion" transform="translate(194 8) scale(1.24)"/>
+    <use href="#bastion" transform="translate(285 48) scale(.94)"/>
+  </g>
+  <path d="M0 89L142 79L212 86L297 82L367 99H461V127H0Z"/>
+  <path d="M29 91H70V99H29ZM131 94H180V110H131ZM317 102H350V111H317Z" fill="url(#windows)"/>
+  <use href="#houses" x="356" y="22"/>
   <!-- Bridge -->
   <path d="M450 127V96h540v31h-38a44 22 0 0 0-88 0h-24a60 25 0 0 0-120 0h-18a60 25 0 0 0-120 0h-24a44 22 0 0 0-88 0z"/>
   <path stroke="#13294d" stroke-width="1.6" d="M488 90h500m-497 4h480"/>
@@ -51,11 +98,21 @@
   <path stroke="#13294d" stroke-width="17" stroke-dasharray="2 68" d="M500 89h426"/>
   <path stroke="#fff1bc" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 69.9" d="M501 80h426"/>
   <!-- Old Town -->
-  <path d="M950 128V93h35V81h57v47zm156 0V72l8-5 5-41 4 33 8-12 7-44 7 44 8 12 4-33 5 41 8 5v56z"/>
-  <circle cx="1138" cy="69" r="5" fill="#ffd78d"/>
   <use href="#houses" x="977" y="14"/><use href="#houses" x="1109" y="23"/>
   <use href="#houses" x="1238"/><use href="#houses" x="1371" y="9"/>
-  <path d="M1311 87V53h4V39h4l5-18 5 18h4v14h4v34z"/>
-  <use href="#light" x="1319" y="45"/><use href="#light" x="1326" y="45"/>
+  <path d="M950 128V93h35V81h57v47z"/>
+  <g id="stockholm">
+    <path d="M1106 128V72l8-5 5-41 4 33 8-12 7-44 7 44 8 12 4-33 5 41 8 5v56z"/>
+    <circle cx="1138" cy="69" r="5" fill="#ffd78d"/>
+    <!-- City Hall and the three crowns -->
+    <g transform="translate(1060 -5)">
+      <path d="M113 128V70h14l12 11h38V40l4-5V23l7-4 4-9 4 9 7 4v12l4 5v42h49v46z"/>
+      <path fill="#d69c5c" d="M184 6l2 1 2-2 2 2 2-1-1 4h-6zm9 0 2 1 2-2 2 2 2-1-1 4h-6zm-5-6 2 1 2-1 2 1 2-1-1 4h-6z"/>
+      <path stroke="#ffe2aa" stroke-width="3" d="M186 26v8m6-8v8m6-8v8"/>
+      <path fill="#364b74" d="M192 42h12v39h-12z"/>
+      <path fill="url(#windows)" d="M121 84h50v23h-50zm91 4h32v20h-32z"/>
+      <use href="#light" x="184" y="47"/><use href="#light" x="190" y="47"/>
+    </g>
+  </g>
   <path d="M0 119h1440v9H0z"/>
 </svg>

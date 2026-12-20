@@ -544,11 +544,11 @@
                 </div>
             </div>
         </section>
-        <footer>
+        <footer id="footer">
             <div class="container footer-inner">
                 <div class="footer-signature">
                     <small>&copy; <span id="footer-year"></span> Soroush Keyana</small>
-                    <button class="shell-prompt" type="button" aria-controls="terminal" aria-haspopup="dialog" hidden><span aria-hidden="true">❯</span> Terminal</button>
+                    <button class="shell-prompt" type="button" aria-controls="terminal" aria-haspopup="dialog" hidden><span aria-hidden="true">❯</span> Open terminal</button>
                 </div>
                 <nav class="social-links" aria-label="Social profiles">
                     <a href="https://github.com/SoroushKeyana" aria-label="GitHub">
@@ -565,7 +565,11 @@
                     </a>
                 </nav>
                 <button id="back-to-top-btn" type="button" aria-label="Back to top" hidden>
-                    <span>Back to top</span><i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                    <span class="broom-label">Back to top<small>Nimbus 2000</small></span>
+                    <span class="broom-moon" aria-hidden="true">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <img src="images/nimbus.svg" alt="" width="240" height="72">
+                    </span>
                 </button>
             </div>
         </footer>
@@ -738,28 +742,7 @@
                 window.addEventListener('resize', updateNavigation);
                 window.addEventListener('load', updateNavigation);
                 updateNavigation();
-                document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-                // Dock the button in the footer, clear of the About text on small screens.
-                const backToTopBtn = document.getElementById('back-to-top-btn');
-                const dockObserver = new IntersectionObserver(entries => {
-                    for (const entry of entries) {
-                        const inFooter = entry.target.matches('footer');
-                        backToTopBtn.classList.toggle(inFooter ? 'docked' : 'at-about', entry.isIntersecting);
-                    }
-                });
-                dockObserver.observe(document.querySelector('footer'));
-                dockObserver.observe(document.getElementById('about'));
-
-                function updateBackToTop() {
-                    backToTopBtn.hidden = window.scrollY <= 20;
-                }
-                updateBackToTop();
-                window.addEventListener('scroll', updateBackToTop, { passive: true });
-                backToTopBtn.addEventListener('click', () => {
-                    document.querySelector('.navbar-brand').focus({ preventScroll: true });
-                    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-                });
                 // Keep the original links for mobile, modified clicks and older browsers.
                 const player = document.getElementById('demo-player');
                 const video = player.querySelector('.demo-video');

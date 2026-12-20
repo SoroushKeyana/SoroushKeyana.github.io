@@ -112,6 +112,70 @@
     });
     showView(0);
 
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const backToTop = document.getElementById('back-to-top-btn');
+    const dockObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            backToTop.classList.toggle(entry.target === about ? 'at-about' : 'docked', entry.isIntersecting);
+        }
+    });
+    dockObserver.observe(document.querySelector('footer'));
+    dockObserver.observe(about);
+
+    function updateBackToTop() {
+        backToTop.hidden = window.scrollY <= 20;
+    }
+    updateBackToTop();
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+
+    // Fly independently of the button, which undocks as the footer scrolls away.
+    function launchBroom() {
+        const broom = backToTop.querySelector('img');
+        if (!broom.animate || !CSS.supports('offset-path', 'path("M0 0 L1 1")')) return;
+        const bounds = broom.getBoundingClientRect();
+        const x = bounds.left + bounds.width / 2;
+        const y = bounds.top + bounds.height / 2;
+        const turn = Math.min(140, window.innerWidth * .19);
+        const flight = document.createElement('div');
+        flight.className = 'broom-flight';
+        flight.setAttribute('aria-hidden', 'true');
+        const route = `M${x} ${y} q26 -38 -6 -90 ` +
+            `C${x - turn} ${y * .6} ${x - turn} ${y * .5} ${x - 28} ${y * .36} ` +
+            `S${x - 48} 30 ${x - turn} -90`;
+        flight.style.setProperty('--route', `path("${route}")`);
+        const flyer = broom.cloneNode();
+        flyer.style.width = broom.offsetWidth + 'px';
+        flight.append(flyer);
+        document.body.append(flight);
+        backToTop.classList.add('flying');
+        const duration = Math.min(1300, 620 + window.scrollY / 10);
+        for (let i = 0; i < 10; i++) {
+            const star = document.createElement('i');
+            star.style.top = (i % 3 - 1) * 6 + 'px';
+            flight.append(star);
+            star.animate([
+                { offsetDistance: '0%', opacity: 1, transform: 'scale(1.4)' },
+                { offsetDistance: '100%', opacity: 0, transform: 'scale(.4)' }
+            ], { duration, delay: 65 + i * 18 });
+        }
+        // Transform after offset-path so the route stays anchored to the viewport.
+        const takeoff = flyer.animate([
+            { offsetDistance: '0%', transform: 'scale(1)' },
+            { offsetDistance: '42%', transform: 'scale(1.42)' },
+            { offsetDistance: '100%', transform: 'scale(.8)' }
+        ], { duration, fill: 'forwards' });
+        takeoff.onfinish = () => {
+            flight.remove();
+            backToTop.classList.remove('flying');
+        };
+    }
+
+    backToTop.addEventListener('click', () => {
+        document.querySelector('.navbar-brand').focus({ preventScroll: true });
+        if (!reducedMotion.matches) launchBroom();
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    });
+
     const terminal = document.getElementById('terminal');
     if (!terminal.showModal) return;
 
