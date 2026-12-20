@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 194" fill="none">
+  <defs>
+    <linearGradient id="slate" x2=".28" y2="1">
+      <stop stop-color="#445584"/><stop offset="1" stop-color="#1b204a"/>
+    </linearGradient>
+    <linearGradient id="keys" x2="0" y2="1">
+      <stop stop-color="#b6bbda"/><stop offset=".45" stop-color="#fffdec"/><stop offset="1" stop-color="#e4ecff"/>
+    </linearGradient>
+    <linearGradient id="wood"><stop stop-color="#ffc783"/><stop offset=".44" stop-color="#be623c"/><stop offset="1" stop-color="#703239"/></linearGradient>
+    <pattern id="grid" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 9V0H9" stroke="#349eab" stroke-width=".8"/>
+    </pattern>
+    <g id="knob">
+      <circle r="7" fill="#12152e" stroke="#9fadd6"/>
+      <circle cy="-1" r="5" fill="#59638e"/>
+      <path d="M0 0V-6" stroke="#fff9cd" stroke-width="2"/>
+    </g>
+    <g id="octave">
+      <path d="M0 0H91V50H0Z" fill="url(#keys)"/>
+      <path d="M0 0V50M13 0V50M26 0V50M39 0V50M52 0V50M65 0V50M78 0V50M91 0V50" stroke="#252647" stroke-width="1.7"/>
+      <path d="M13 0V30M26 0V30M52 0V30M65 0V30M78 0V30" stroke="#151936" stroke-width="9"/>
+      <path d="M13 2V26M26 2V26M52 2V26M65 2V26M78 2V26" stroke="#3b4060" stroke-width="5"/>
+    </g>
+    <path id="signal" d="M83 80H91Q96 80 99 68T107 80 115 92 123 80 131 68 139 80H145"/>
+  </defs>
+  <!-- Patch cables rise above the control panel. -->
+  <path d="M34 65C17 10 54 1 77 19S168 29 175 66M51 66C68 12 111 53 131 31S199-6 193 68" stroke="#14234a" stroke-width="8"/>
+  <rect x="4" y="52" width="220" height="137" rx="8" fill="#121936" stroke="#121530" stroke-width="3"/>
+  <rect x="8" y="47" width="212" height="81" rx="7" fill="url(#slate)" stroke="#161737" stroke-width="3"/>
+  <path d="M17 51H211M19 112H209" stroke="#7584b8" stroke-width="2"/>
+  <rect x="69" y="57" width="90" height="49" rx="5" fill="#131830" stroke="#95a0d4" stroke-width="2"/>
+  <rect x="76" y="62" width="76" height="38" rx="3" fill="#082441"/>
+  <rect x="76" y="62" width="76" height="38" fill="url(#grid)"/>
+  <style>
+    #playing:target { transform-origin:114px 80px; animation:pulse 1.4s ease-in-out infinite }
+    @keyframes pulse {
+      0%,100% { transform:scaleY(1) }
+      22%,68% { transform:scaleY(.28) }
+      42% { transform:scaleY(1.34) }
+      86% { transform:scaleY(.6) }
+    }
+  </style>
+  <g id="playing">
+    <use href="#signal" stroke="#3ee4fa" stroke-width="7" opacity=".23"/>
+    <use href="#signal" stroke="#81fff4" stroke-width="2.6"/>
+  </g>
+  <g fill="#131730" stroke="#b3c0e8" stroke-width="2">
+    <circle cx="34" cy="65" r="6"/><circle cx="51" cy="65" r="6"/>
+    <circle cx="175" cy="65" r="6"/><circle cx="193" cy="65" r="6"/>
+  </g>
+  <g stroke-width="4" stroke-linecap="round">
+    <path d="M34 65C17 10 54 1 77 19S168 29 175 66" stroke="#f8a755"/>
+    <path d="M51 66C68 12 111 53 131 31S199-6 193 68" stroke="#9b86fa"/>
+  </g>
+  <use href="#knob" transform="translate(33 85) rotate(-35)"/><use href="#knob" transform="translate(52 85) rotate(60)"/>
+  <use href="#knob" transform="translate(175 85) rotate(30)"/><use href="#knob" transform="translate(194 85) rotate(-55)"/>
+  <path d="M26 102H60M168 102H202" stroke="#ffaf5f" stroke-width="5" stroke-dasharray="6 4"/>
+  <path d="M27 120H204" stroke="#ec82b3" stroke-width="5" stroke-dasharray="9 4"/>
+  <path d="M66 120H112M144 120H166" stroke="#7ee8f5" stroke-width="5" stroke-dasharray="9 4"/>
+  <rect x="23" y="134" width="182" height="49" rx="3" fill="#9094bb"/>
+  <use href="#octave" x="23" y="129"/><use href="#octave" x="114" y="129"/>
+  <g fill="url(#wood)" stroke="#402339" stroke-width="2.5">
+    <rect x="3" y="46" width="14" height="141" rx="5"/><rect x="211" y="46" width="14" height="141" rx="5"/>
+  </g>
+</svg>

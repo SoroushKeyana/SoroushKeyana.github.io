@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 381" fill="none">
+  <defs>
+    <radialGradient id="varnish" cx=".4" cy=".43" r=".61">
+      <stop stop-color="#ffdc72"/><stop offset=".52" stop-color="#ed8734"/><stop offset=".88" stop-color="#af3922"/><stop offset="1" stop-color="#5a1a22"/>
+    </radialGradient>
+    <linearGradient id="ebony"><stop stop-color="#170f21"/><stop offset=".38" stop-color="#513444"/><stop offset="1" stop-color="#130e1d"/></linearGradient>
+    <pattern id="flame" width="60" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 0Q15 6 30 3T60 0" stroke="#ffe0a2" stroke-width="2"/>
+    </pattern>
+    <path id="plates" d="M73 144C38 136 18 153 22 189Q23 204 17 208C45 212 43 245 14 255Q21 260 14 273C-14 324 25 357 73 353C121 357 160 324 132 273Q125 260 132 255C103 245 101 212 129 208Q123 204 124 189C128 153 108 136 73 144Z"/>
+    <g id="sound" fill="#271023">
+      <path d="M47 220C35 224 54 265 29 270C48 259 28 222 47 220Z"/>
+      <circle cx="47" cy="221" r="4.3"/><circle cx="30" cy="269" r="5"/>
+      <path d="M34 245l14-4-7 6Z"/>
+    </g>
+    <path id="peg" d="M0-2h10q4-8 9-4v12q-5 4-9-4H0Z" fill="#271324" stroke="#482029"/>
+  </defs>
+  <use href="#plates" x="6" y="6" fill="#4a1829" stroke="#291328" stroke-width="4"/>
+  <use href="#plates" fill="url(#varnish)" stroke="#4b1b1b" stroke-width="4"/>
+  <use href="#plates" fill="url(#flame)" opacity=".15"/>
+  <use href="#plates" stroke="#ffcc72" stroke-width="1.6"/>
+  <use href="#plates" transform="translate(6 17) scale(.92 .93)" stroke="#64221b" stroke-width="1.8"/>
+  <use href="#sound"/><use href="#sound" transform="translate(146) scale(-1 1)"/>
+  <path d="M73 146V24" stroke="#793023" stroke-width="19"/>
+  <use href="#peg" x="80" y="37"/><use href="#peg" x="80" y="58"/>
+  <use href="#peg" transform="translate(66 27) scale(-1 1)"/><use href="#peg" transform="translate(66 48) scale(-1 1)"/>
+  <path fill="url(#varnish)" stroke="#592123" stroke-width="2" d="M62 64L61 23C48 12 62 3 73 5 84 3 98 12 85 23L84 64Z"/>
+  <path d="M62 22H84M60 14H86M68 28H78V59H68Z" fill="#411628" stroke="#5d2123" stroke-width="2.5"/>
+  <path d="M64 64H82L89 218H57Z" fill="url(#ebony)" stroke="#2d1220" stroke-width="2"/>
+  <path fill="#ffe5a0" stroke="#984823" stroke-width="2" d="M49 246Q73 238 97 246L90 258H82Q73 249 64 258H56Z"/>
+  <path d="M69 354Q69 307 55 281Q73 276 91 281Q77 307 77 354Z" fill="url(#ebony)"/>
+  <path d="M68 34L64 64 59 245 62 288M71 48L70 64 68 244 69 288M76 37L76 64 78 244 77 288M80 57L82 64 87 245 84 288" stroke="#fff1bc" stroke-width="1.25"/>
+  <path d="M62 64H84M60 287H86" stroke="#e7ad61" stroke-width="3"/>
+  <path d="M16 313C17 296 58 298 63 315S56 347 42 345 13 330 16 313Z" fill="url(#ebony)" stroke="#2c1523" stroke-width="2"/>
+  <path d="M27 339l-4 9m15-3-3 9" stroke="#ffce91" stroke-width="3"/>
+  <!-- Bow, with pale horsehair and a pearl eye in the frog. -->
+  <g transform="translate(153 27) rotate(6)">
+    <path d="M0 7Q-8 137 0 341" stroke="#461828" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 6Q-8 137 0 341" stroke="#ba603b" stroke-width="2"/>
+    <path d="M11 4V317" stroke="#fff4c4" stroke-width="4"/>
+    <path d="M-3 15L-2 2 15 0 11 8Z" fill="#743322" stroke="#402031" stroke-width="2"/>
+    <path d="M-3 301H6Q5 314 15 312V329H-3Z" fill="#291c30" stroke="#dcaa69" stroke-width="2"/>
+    <circle cx="6" cy="320" r="3" fill="#fff3c8"/>
+    <path d="M-2 277L-1 294M0 339V345" stroke="#e4a95c" stroke-width="6"/>
+  </g>
+</svg>

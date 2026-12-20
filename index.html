@@ -27,19 +27,24 @@
                     <span></span>
                 </button>
                 <div id="navbarNav">
-                    <a class="nav-link" href="#showcase" aria-current="location"><i class="fa-solid fa-atom" aria-hidden="true"></i>Home</a>
-                    <a class="nav-link" href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Experience</a>
-                    <a class="nav-link" href="#projects"><i class="fa-solid fa-code" aria-hidden="true"></i>Projects</a>
-                    <a class="nav-link" href="#about"><i class="fa-solid fa-guitar" aria-hidden="true"></i>About Me</a>
+                    <a class="nav-link" href="#showcase" aria-current="location"><i class="fa-solid fa-terminal" aria-hidden="true"></i><span>Home</span></a>
+                    <a class="nav-link" href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Experience</span></a>
+                    <a class="nav-link" href="#projects"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Projects</span></a>
+                    <a class="nav-link" href="#about"><i class="fa-solid fa-guitar" aria-hidden="true"></i><span>About Me</span></a>
                 </div>
             </div>
         </nav>
         <!-- Showcase -->
         <section class="jumbotron jumbotron-fluid" id="showcase" aria-labelledby="hero-name">
+            <div class="circuit" aria-hidden="true"></div>
             <div class="container">
                 <div class="row align-items-center">
                     <div class="showcase-detail col-lg-6">
                         <div class="hero-intro">
+                            <button class="shell-prompt" type="button" aria-haspopup="dialog" aria-controls="terminal" hidden>
+                                <span aria-hidden="true">❯</span> whoami
+                                <span class="prompt-action">Open terminal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </button>
                             <h1 class="display-4 name" id="hero-name">Soroush <span>Keyana</span></h1>
                             <h2 id="wd">Full-Stack Developer</h2>
                             <p class="lead">I’m a <strong>Technical Operations Specialist</strong> at <strong>aMuze Interactive AB</strong>. I build features for iPosterSessions, troubleshoot user issues, and help run the platform on Azure. I’m also studying DevSecOps at KYH in Stockholm.</p>
@@ -79,9 +84,46 @@
                                 </g>
                             </svg>
                             <div class="box">
-                                <img id="profile-image" src="images/profile.png" alt="Soroush Keyana" width="454" height="550">
-                                <img id="profile-image-hover" src="images/profile hover.png" alt="" width="808" height="979">
+                                <img id="profile-image" src="images/profile-navy.png" alt="Soroush Keyana" width="454" height="550">
+                                <img class="portal-notice" src="images/portal-notice.webp" alt="" width="720" height="720" fetchpriority="low">
+                                <img class="portal-lean" src="images/portal-lean.webp" alt="" width="720" height="720" fetchpriority="low">
                             </div>
+                            <svg class="portal-portrait" viewBox="0 0 454 550" aria-hidden="true">
+                                <defs>
+                                    <!-- Lift the illustrations' warm tones to match the photo, preserving blue light. -->
+                                    <filter id="portrait-light" color-interpolation-filters="sRGB">
+                                        <feColorMatrix values="1 0 0 0 0
+                                                               .28 1 -.28 0 0
+                                                               .45 0 .55 0 0
+                                                               0 0 0 1 0"/>
+                                        <feBlend in2="SourceGraphic" mode="lighten"/>
+                                    </filter>
+                                    <!-- Keep the shoulder inside the atom, leaving room for the portal on the left. -->
+                                    <clipPath id="portal-frame">
+                                        <path d="M-70 0H454V323A227 227 0 0 1 106 515Q102 536 85 549H-70Z"/>
+                                    </clipPath>
+                                    <clipPath id="eyelids">
+                                        <path d="M518 445Q538 422 589 439Q536 470 518 445 M684 424Q707 389 755 400Q738 430 684 424"/>
+                                    </clipPath>
+                                    <g id="iris">
+                                        <circle r="17" stroke="#1b0c13" stroke-width="3" fill="#4a271f"/>
+                                        <circle r="11" fill="#0d0a11"/>
+                                        <circle cx="4" cy="-6" r="3.5" fill="#fff"/>
+                                    </g>
+                                </defs>
+                                <g clip-path="url(#portal-frame)">
+                                    <g transform="translate(-60 6) scale(.44)">
+                                        <image href="images/portal-reach.webp" width="1254" height="1254" filter="url(#portrait-light)"/>
+                                        <g clip-path="url(#eyelids)">
+                                            <rect x="510" y="390" width="250" height="70" fill="#eadce7"/>
+                                            <g class="portal-gaze">
+                                                <use href="#iris" x="552" y="441"/>
+                                                <use href="#iris" x="720" y="412"/>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
                             <svg class="atom atom-front" viewBox="-175 -175 350 350" aria-hidden="true">
                                 <defs>
                                     <linearGradient id="orbit-light">
@@ -144,9 +186,17 @@
             <div class="container">
                 <div class="experience-heading">
                     <h2 id="experience-title">Experience</h2>
-                    <svg class="experience-trail" viewBox="0 0 600 54" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M0 27 C200 -28 400 82 600 27"/>
-                        <path d="M0 27 C200 82 400 -28 600 27"/>
+                    <svg class="experience-trail" aria-hidden="true">
+                        <svg viewBox="0 0 600 48" preserveAspectRatio="none">
+                            <path d="M0 24H600"/>
+                            <path d="M90 24C120 24 120 7 150 7H240C270 7 270 24 300 24"/>
+                            <path d="M300 24C330 24 330 41 360 41H450C480 41 480 24 510 24"/>
+                        </svg>
+                        <circle cx="15%" cy="50%" r="4"/>
+                        <circle cx="32.5%" cy="14.58%" r="4"/>
+                        <circle cx="50%" cy="50%" r="5"/>
+                        <circle cx="67.5%" cy="85.42%" r="4"/>
+                        <circle cx="85%" cy="50%" r="4"/>
                     </svg>
                     <a href="files/resume.pdf" target="_blank" rel="noopener">View CV <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                 </div>
@@ -230,7 +280,26 @@
         <!-- Projects -->
         <section class="bg-projects">
             <div class="projects-section" id="projects">
-                <h2 class="projects-title">Projects</h2>
+                <h2 class="projects-title">
+                    Projects
+                    <svg viewBox="0 0 360 32" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="trace-color">
+                                <stop stop-color="#729bff" stop-opacity="0"/>
+                                <stop offset="1" stop-color="#acbaff"/>
+                            </linearGradient>
+                            <g id="project-trace" stroke="url(#trace-color)">
+                                <path d="M0 5H91L102 16H150" pathLength="100"/>
+                                <path d="M36 26H76L86 16H102"/>
+                                <circle cx="153" cy="16" r="3" stroke="#adbdff"/>
+                                <path class="trace-pulse" d="M0 5H91L102 16H150" pathLength="100"/>
+                            </g>
+                        </defs>
+                        <use href="#project-trace"/>
+                        <use href="#project-trace" transform="translate(360 0) scale(-1 1)"/>
+                        <path class="code-symbol" d="M172 9L164 16 172 23M184 4L176 28M188 9L196 16 188 23"/>
+                    </svg>
+                </h2>
                 <div class="container">
                     <!-- Project 1: Hogwarts Duels -->
                     <div class="project-item row">
@@ -367,27 +436,106 @@
         <!-- About -->
         <section id="about" aria-labelledby="about-title">
             <div class="container about-layout">
-                <h2 id="about-title">About <em>Me</em></h2>
+                <div class="about-heading">
+                    <h2 id="about-title">About <em>Me<svg viewBox="0 0 124 17" aria-hidden="true"><path d="M3 14Q44-2 119 6Q66 5 35 15"/></svg></em></h2>
+                    <button class="json-toggle" type="button" aria-label="Show profile as JSON" aria-pressed="false" aria-controls="about-story about-json" title="Show as JSON" hidden>{ }</button>
+                </div>
                 <div class="about-scene">
-                    <img src="images/stockholm.svg" width="540" height="520" alt="Stockholm at dusk through an arched window, with books on the sill.">
-                    <button class="guitar" type="button" aria-label="Play Lágrima by Francisco Tárrega" disabled>
-                        <img src="images/classical-guitar.svg" width="168" height="380" alt="">
+                    <svg class="score" viewBox="0 0 800 440" aria-hidden="true">
+                        <defs>
+                            <path id="stave" d="M-5 247C145 433 272-59 446 104S650 320 808 79"/>
+                            <g id="quaver">
+                                <path d="M6 0v-30q2 8 10 12t4 15" fill="none" stroke="currentColor" stroke-width="2.6"/>
+                                <ellipse rx="8" ry="5.6" transform="rotate(-25)"/>
+                            </g>
+                        </defs>
+                        <g class="staves">
+                            <use href="#stave"/><use href="#stave" y="13"/><use href="#stave" y="26"/>
+                            <use href="#stave" y="39"/><use href="#stave" y="52"/>
+                        </g>
+                        <g class="score-notes">
+                            <use href="#quaver" transform="translate(82 320) rotate(-17)"/>
+                            <use href="#quaver" transform="translate(152 271) rotate(15) scale(.8)"/>
+                            <use href="#quaver" transform="translate(630 269) rotate(13)"/>
+                            <use href="#quaver" transform="translate(723 201) rotate(19) scale(.8)"/>
+                            <path d="M168 127q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11m473 32q0 13 12 13-12 0-12 13 0-13-12-13 12 0 12-13m30 149q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9"/>
+                        </g>
+                    </svg>
+                    <img class="window-view" src="images/stockholm.svg#magic" width="540" height="520" alt="A steam train crosses a forest valley below a moonlit castle.">
+                    <button class="books" type="button" aria-label="Show the next scene" title="Turn the page" hidden>
+                        <span aria-hidden="true">✦</span>
+                    </button>
+                    <button class="instrument" data-instrument="recorder" type="button" aria-label="Play A Window to the Past" disabled>
+                        <img src="images/recorder.svg" alt="">
                     </button>
                     <button class="play-hint" type="button" hidden>
                         <svg viewBox="0 0 60 30" aria-hidden="true"><path d="M58 24Q21 31 4 4m1 14L4 4l14 4"/></svg>
-                        <i class="fa-solid fa-stop" aria-hidden="true"></i>
-                        <span>Play me</span>
+                        <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                        <span aria-live="polite">Play me</span>
                     </button>
                     <span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i></span>
+                    <div class="sky-controls" role="group" aria-label="Views from my window" hidden>
+                        <button type="button" aria-label="Previous scene"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <div class="scene-info">
+                            <span class="scene-title" aria-live="polite" aria-atomic="true"></span>
+                            <div class="scene-index" role="group" aria-label="Choose a scene"></div>
+                            <div class="track-progress" hidden>
+                                <span>0:00</span>
+                                <input type="range" min="0" max="1" step="0.1" value="0" aria-label="Playback position">
+                                <span></span>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="Next scene"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
                 </div>
                 <div class="about-copy">
-                    <p class="about-location">
-                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                        Stockholm, Sweden
-                        <time></time>
-                    </p>
-                    <p>I started out building websites for clients in Herat, Afghanistan. A few years later, I was teaching programming there, too. Now I’m in Stockholm, working at aMuze and studying DevSecOps at KYH.</p>
-                    <p>After work, I like to pick up my classical guitar or get lost in a good book. I’m also easily talked into a long debate, especially if I’ve just watched a science documentary.</p>
+                    <div class="about-route" aria-label="From Herat to Stockholm" role="group">
+                        <button type="button" data-sky="herat" title="Show Herat, Afghanistan">
+                            <svg viewBox="0 0 52 50" aria-hidden="true">
+                                <!-- The Arg of Herat, with tapered towers and a tiled band. -->
+                                <path d="M2 46h48M8 24l12-5 24 9M9 29l11-5 23 9M32 44v-6q2-6 5 0v6"/>
+                                <path class="tower" d="M3 44l2-22q4-2 8 0l1 22zm13 0 2-33q5-3 10 0l2 33zm23 0 1-19q4-2 8 0l2 19z"/>
+                                <path d="M5 26h8m5-11h10m-10 6 3-3 3 3 3-3 2 2m11 9h8M9 32v3m14-9v3m0 6v3m21-4v3"/>
+                            </svg>
+                            <span>Herat</span>
+                            <time data-zone="Asia/Kabul"></time>
+                        </button>
+                        <svg class="flight" viewBox="0 0 154 52" aria-hidden="true">
+                            <path d="M2 37C31 42 73 22 58 11S28 44 79 31L145 12"/>
+                            <path d="M121 13 151 3l-15 24-4-10-11-4zm11 4 19-14"/>
+                        </svg>
+                        <button type="button" data-sky="sunset" title="Show Stockholm, Sweden">
+                            <svg viewBox="0 0 52 50" aria-hidden="true">
+                                <path d="M1 46h50M5 46V23h12v23m-14-23 4-5v-6l4-6 4 6v6l4 5M11 6V2M7 17h8m-6-4v3m4-3v3M17 31h9v14m0-14 6-7 6 7v14m0-11 5-5 5 5v11"/>
+                                <path class="dome" d="M30 26v-6l2-11 2 11v6l-2-2Z"/>
+                                <path d="M9 29v4m4-4v4m8 3v3m9-7v3m4-3v3m9 2v3"/>
+                            </svg>
+                            <span>Stockholm</span>
+                            <time data-zone="Europe/Stockholm"></time>
+                        </button>
+                    </div>
+                    <div id="about-story">
+                        <p>I’m from Herat, Afghanistan. I built websites for clients there and later taught programming. These days I work at aMuze in Stockholm and study DevSecOps at KYH.</p>
+                        <p><button type="button" data-sky="magic"><cite>Harry Potter</cite></button> inspired <a href="#projects">two of my projects</a>. <button type="button" data-sky="mountains"><cite>The Lord of the Rings</cite></button> and <button type="button" data-sky="storm">Brandon Sanderson’s Cosmere</button> are still waiting their turn.</p>
+                        <p>I gave each window its own instrument. The classical guitar is the one I play. I also love science documentaries and a good debate about <button type="button" data-sky="questions">atheism and belief</button>.</p>
+                    </div>
+                    <pre id="about-json" hidden>{
+  <b>"name"</b>: <span>"Soroush Keyana"</span>,
+  <b>"basedIn"</b>: <span>"Stockholm"</span>,
+  <b>"startedIn"</b>: <span>"Herat"</span>,
+  <b>"work"</b>: <span>"aMuze Interactive AB"</span>,
+  <b>"studies"</b>: <span>"DevSecOps at KYH"</span>,
+  <b>"books"</b>: [
+    <span>"Harry Potter"</span>,
+    <span>"The Lord of the Rings"</span>,
+    <span>"Brandon Sanderson’s Cosmere"</span>
+  ],
+  <b>"interests"</b>: [
+    <span>"Classical guitar"</span>,
+    <span>"Science documentaries"</span>,
+    <span>"Debates about atheism and belief"</span>
+  ]
+}</pre>
                     <address class="about-contact">
                         <a href="mailto:soroush.keyana@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i>soroush.keyana@gmail.com</a>
                         <a href="tel:+46700177458"><i class="fa-solid fa-phone" aria-hidden="true"></i>+46 700 177 458</a>
@@ -398,7 +546,10 @@
         </section>
         <footer>
             <div class="container footer-inner">
-                <small class="footer-signature">&copy; <span id="footer-year"></span> Soroush Keyana</small>
+                <div class="footer-signature">
+                    <small>&copy; <span id="footer-year"></span> Soroush Keyana</small>
+                    <button class="shell-prompt" type="button" aria-controls="terminal" aria-haspopup="dialog" hidden><span aria-hidden="true">❯</span> Terminal</button>
+                </div>
                 <nav class="social-links" aria-label="Social profiles">
                     <a href="https://github.com/SoroushKeyana" aria-label="GitHub">
                         <i class="fa-brands fa-github" aria-hidden="true"></i>
@@ -419,12 +570,30 @@
             </div>
         </footer>
 
-        <script src="guitar.js" defer></script>
+        <dialog id="terminal" aria-labelledby="terminal-title">
+            <header>
+                <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+                <h2 id="terminal-title">soroush@portfolio:~</h2>
+                <button type="button" aria-label="Close terminal">&times;</button>
+            </header>
+            <div class="shell-history" role="log" tabindex="0" aria-label="Terminal output"></div>
+            <form>
+                <label for="command" aria-label="Command">❯</label>
+                <input id="command" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type help or tap a command" autofocus>
+                <button aria-label="Run command"><i class="fa-solid fa-turn-down fa-rotate-90" aria-hidden="true"></i></button>
+            </form>
+            <div class="shell-shortcuts">
+                <button>help</button><button>git log</button><button>ls</button><button>play</button><button>contact</button>
+            </div>
+        </dialog>
+        <script src="instruments.js" defer></script>
+        <script src="portfolio.js" defer></script>
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 const hero = document.getElementById('showcase');
                 const orbit = hero.querySelector('.tech-orbit');
                 const portrait = hero.querySelector('.portrait-stage');
+                const gaze = portrait.querySelector('.portal-gaze');
                 const motion = matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
                 const path = hero.querySelector('#electron-path');
                 const radius = path.rx.baseVal.value / path.ownerSVGElement.viewBox.baseVal.width;
@@ -453,6 +622,11 @@
                     hero.style.setProperty('--spot-y', y + 'px');
                     hero.classList.add('tracking');
                     portrait.style.setProperty('--tilt', `${tiltX * 12}px ${tiltY * 10}px`);
+                    // The illustrated eyes sit just left of and above the orbit's center.
+                    const dx = px + .02;
+                    const dy = py + .16;
+                    const distanceToEyes = Math.max(.18, Math.hypot(dx, dy));
+                    gaze.style.translate = `${17 * dx / distanceToEyes}px ${7 * dy / distanceToEyes}px`;
                     for (const { icon, cos, sin } of skills) {
                         // Only the component along the tangent moves the icon.
                         const tangent = py * cos - px * sin;
@@ -470,6 +644,7 @@
                     frame = null;
                     hero.classList.remove('tracking');
                     portrait.style.removeProperty('--tilt');
+                    gaze.style.removeProperty('translate');
                     for (const icon of orbit.children) {
                         icon.classList.remove('nearby');
                         icon.style.removeProperty('--travel');
@@ -563,16 +738,6 @@
                 window.addEventListener('resize', updateNavigation);
                 window.addEventListener('load', updateNavigation);
                 updateNavigation();
-                const localTime = document.querySelector('.about-location time');
-                const stockholm = new Intl.DateTimeFormat('en-GB', {
-                    timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit'
-                });
-                function updateClock() {
-                    localTime.textContent = stockholm.format(new Date());
-                    setTimeout(updateClock, 60000 - Date.now() % 60000);
-                }
-                updateClock();
-
                 document.getElementById('footer-year').textContent = new Date().getFullYear();
 
                 // Dock the button in the footer, clear of the About text on small screens.
@@ -584,7 +749,7 @@
                     }
                 });
                 dockObserver.observe(document.querySelector('footer'));
-                dockObserver.observe(document.querySelector('.about-copy'));
+                dockObserver.observe(document.getElementById('about'));
 
                 function updateBackToTop() {
                     backToTopBtn.hidden = window.scrollY <= 20;

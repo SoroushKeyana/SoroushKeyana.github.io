@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 416" fill="none">
+  <defs>
+    <linearGradient id="wood">
+      <stop stop-color="#321627"/><stop offset=".21" stop-color="#a2492a"/><stop offset=".35" stop-color="#d88743"/>
+      <stop offset=".49" stop-color="#984127"/><stop offset=".8" stop-color="#492032"/><stop offset="1" stop-color="#230f20"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#965025"/><stop offset=".2" stop-color="#ffd578"/><stop offset=".33" stop-color="#fff7ca"/>
+      <stop offset=".68" stop-color="#efac49"/><stop offset=".91" stop-color="#945126"/><stop offset="1" stop-color="#ffcf70"/>
+    </linearGradient>
+    <g id="band">
+      <rect x="-28" y="-5" width="56" height="10" rx="4" fill="url(#brass)" stroke="#652f23" stroke-width="1.5"/>
+      <path d="M-25-2h49" stroke="#fff4b1"/>
+    </g>
+    <g id="hole">
+      <circle r="7" fill="#f3a965"/><circle cy="-1" r="6.8" fill="#54211f"/>
+      <circle cy="-2" r="5.6" fill="#1e1222"/>
+    </g>
+    <path id="spark" fill="#fff5bf" d="M0-12Q1-1 8 0 1 1 0 12-1 1-8 0-1-1 0-12"/>
+  </defs>
+  <!-- A turned wooden recorder with a curved beak and paired lower holes. -->
+  <g transform="translate(62 0)">
+    <path fill="url(#wood)" stroke="#391729" stroke-width="3" d="M-14 8Q0 3 14 8Q13 30 25 48L23 116Q16 124 21 138L17 326Q26 339 20 353Q15 378 30 392L30 403Q0 417-30 403V392Q-16 378-20 353Q-26 339-17 326L-21 138Q-16 124-23 116L-25 48Q-13 30-14 8Z"/>
+    <path d="M-15 9Q0 4 15 9L14 17Q0 14-14 17Z" fill="#fff0bd"/>
+    <rect x="-10" y="6" width="20" height="3" rx="1" fill="#37162b"/>
+    <use href="#band" y="47"/>
+    <path fill="#4a1a1e" d="M-11 60H11L9 87H-9Z"/>
+    <path fill="#180e20" d="M-10 60H10V70H-10Z"/>
+    <path fill="#d48643" d="M-9 71H9L8 85H-8Z"/>
+    <path d="M-9 71H9" stroke="#ffdda0" stroke-width="2"/>
+    <use href="#band" y="111"/><use href="#band" transform="translate(0 128) scale(.92)"/>
+    <path stroke="url(#brass)" stroke-width="3" d="M-22 101H22M-20 137H20M-19 320H19M-21 352H21M-25 386H25"/>
+    <use href="#hole" y="158"/><use href="#hole" y="188"/><use href="#hole" y="218"/>
+    <use href="#hole" y="249"/><use href="#hole" y="277"/>
+    <use href="#hole" transform="translate(-5 302) scale(.76)"/><use href="#hole" transform="translate(6 302) scale(.57)"/>
+    <use href="#band" transform="translate(0 331) scale(.91)"/>
+    <use href="#band" transform="translate(0 344) scale(.96)"/>
+    <use href="#hole" transform="translate(-2 371) scale(.74)"/><use href="#hole" transform="translate(9 371) scale(.57)"/>
+    <use href="#band" transform="translate(0 395) scale(1.22)"/>
+    <ellipse cy="404" rx="30" ry="6" fill="#211023" stroke="#ffc669" stroke-width="3"/>
+  </g>
+  <g stroke="#ffce72" stroke-linecap="round">
+    <path d="M34 166C-30 215 160 219 93 281M99 62C156 107 3 115 10 169" stroke-width="2"/>
+    <path d="M19 140C2 190 139 190 108 245M91 80Q137 127 15 161" stroke-width="3" stroke-dasharray=".1 8"/>
+  </g>
+  <use href="#spark" x="100" y="107"/><use href="#spark" x="22" y="194"/>
+  <use href="#spark" transform="translate(108 241) scale(.7)"/><use href="#spark" transform="translate(33 134) scale(.6)"/>
+</svg>

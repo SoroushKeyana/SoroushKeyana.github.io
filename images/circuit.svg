@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" preserveAspectRatio="none" fill="none" stroke="#4874cb" stroke-width="1.5" stroke-linejoin="round">
+  <!-- Traces stay along the margins to leave the introduction legible. -->
+  <g id="traces">
+    <path d="M0 128h86l49 49h108m-243-30h79l50 50h32M0 166h70l69 69M0 226h40l32 32v77"/>
+    <path d="M0 460h39l26 26v102l38 38h66l46 46h96M0 536h44v64l44 44h67l47 47h38M0 628l52 52h47l44 44h52l52 52h114l44 44"/>
+    <path d="M0 715h53l105 105m-158-83h46l83 83M310 820l-51-51h-39l-47-47" stroke="#7961c4"/>
+    <g fill="#e1ecff">
+      <circle cx="243" cy="177" r="4"/><circle cx="161" cy="197" r="4"/>
+      <circle cx="139" cy="235" r="5"/><circle cx="72" cy="335" r="4"/>
+      <circle cx="311" cy="672" r="4"/><circle cx="240" cy="691" r="4"/>
+      <circle cx="173" cy="722" r="4"/><circle cx="65" cy="540" r="3"/>
+    </g>
+  </g>
+  <use href="#traces" transform="translate(1440 900) scale(-1 -1)"/>
+  <path d="M465 820v-19l55-55h108l65-65v-54M485 820v-9l50-50h110l62-62"/>
+  <circle cx="693" cy="627" r="4"/><circle cx="707" cy="699" r="4"/>
+</svg>

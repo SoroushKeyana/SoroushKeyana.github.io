@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 395" fill="none">
+  <defs>
+    <linearGradient id="spruce" x2="1" y2=".2">
+      <stop stop-color="#b96325"/><stop offset=".24" stop-color="#f8be5d"/>
+      <stop offset=".54" stop-color="#ffdc8c"/><stop offset=".85" stop-color="#df9140"/><stop offset="1" stop-color="#8f4022"/>
+    </linearGradient>
+    <linearGradient id="box">
+      <stop stop-color="#341928"/><stop offset=".55" stop-color="#854126"/><stop offset="1" stop-color="#42202c"/>
+    </linearGradient>
+    <pattern id="grain" width="5" height="60" patternUnits="userSpaceOnUse">
+      <path d="M1 0v60M3 0v60" stroke="#923e1b" stroke-width=".6"/>
+    </pattern>
+    <path id="body" d="M65 161C33 176 16 195 30 242Q40 267 22 302C1 348 22 385 84 385S163 348 143 302Q125 267 135 242C149 195 130 176 100 161Z"/>
+    <g id="peg">
+      <path fill="#41222c" stroke="#28162a" d="M0-2H8L12-5H17V5H12L8 2H0Z"/>
+      <path d="M12-3V3" stroke="#cf8845" stroke-width="2"/>
+    </g>
+    <g id="key">
+      <path fill="#f3bf68" stroke="#562933" stroke-width="1.5" d="M0-3H-14V-5H-24V5H-14V3H0Z"/>
+      <path d="M-21-3V3" stroke="#fff1bc" stroke-width="2"/>
+    </g>
+    <g id="row">
+      <use href="#key"/><use href="#key" y="13"/><use href="#key" y="26"/>
+      <use href="#key" y="39"/><use href="#key" y="52"/>
+    </g>
+    <g id="holes" fill="#291926">
+      <path d="M52 254Q36 257 48 284T35 317Q49 312 39 284T52 254Z"/>
+      <circle cx="52" cy="254" r="4"/><circle cx="35" cy="317" r="4.5"/>
+      <path d="M35 284l16-4-10 7z"/>
+    </g>
+  </defs>
+  <!-- Woven strap -->
+  <path id="strap" d="M99 130C181 105 145 308 163 350Q170 381 117 367"/>
+  <use href="#strap" stroke="#2f1e37" stroke-width="19"/>
+  <use href="#strap" stroke="#aa3543" stroke-width="15"/>
+  <use href="#strap" stroke="#ffda87" stroke-width="11" stroke-dasharray="3 5"/>
+  <use href="#strap" stroke="#29456b" stroke-width="5" stroke-dasharray="9 7"/>
+  <use href="#body" x="5" y="4" fill="url(#box)" stroke="#341a27" stroke-width="4"/>
+  <use href="#body" fill="url(#spruce)" stroke="#4f2524" stroke-width="4"/>
+  <use href="#body" fill="url(#grain)" opacity=".37"/>
+  <use href="#body" transform="translate(6 10) scale(.93 .96)" stroke="#994321" stroke-width="1.6"/>
+  <use href="#holes"/><use href="#holes" transform="translate(165) scale(-1 1)"/>
+  <!-- Pegbox and three staggered rows of wooden keys -->
+  <g transform="translate(104 14)">
+    <use href="#peg"/><use href="#peg" y="13"/><use href="#peg" y="26"/><use href="#peg" y="39"/>
+    <use href="#peg" y="52"/><use href="#peg" y="65"/>
+  </g>
+  <g transform="translate(60 20) scale(-1 1)">
+    <use href="#peg"/><use href="#peg" y="13"/><use href="#peg" y="26"/><use href="#peg" y="39"/>
+    <use href="#peg" y="52"/><use href="#peg" y="65"/>
+  </g>
+  <path d="M62 110L58 17Q58 4 71 4H94Q107 4 107 17L103 110Z" fill="url(#box)" stroke="#371c29" stroke-width="3"/>
+  <rect x="66" y="11" width="33" height="78" rx="8" fill="#231626" stroke="#db9b57" stroke-width="3"/>
+  <path d="M68 20H97M68 33H97M68 46H97M68 59H97M68 72H97M68 85H97" stroke="#b87747" stroke-width="4"/>
+  <rect x="53" y="94" width="61" height="148" rx="4" fill="url(#box)" stroke="#381d29" stroke-width="3"/>
+  <g transform="translate(54 105)">
+    <use href="#row" x="-14" y="6"/><use href="#row" x="-14" y="71"/>
+    <use href="#row" y="1"/><use href="#row" y="66"/>
+    <use href="#row" x="14" y="6"/><use href="#row" x="14" y="71"/>
+  </g>
+  <path d="M60 99H109M60 235H109" stroke="#ffc46f" stroke-width="5"/>
+  <path d="M65 106H118M65 119H118M65 132H118M65 145H118M65 158H118M65 171H118M65 184H118M65 197H118M65 210H118M65 223H118" stroke="#d49149" stroke-width="6"/>
+  <path fill="#ffdd8f" stroke="#733422" stroke-width="2" d="M53 287Q84 277 112 287L106 301H99Q83 291 66 301H59Z"/>
+  <path fill="url(#box)" stroke="#401d28" stroke-width="2" d="M53 317Q83 310 112 317L93 382H74Z"/>
+  <path d="M73 20L65 322M79 33L76 322M88 46L90 322M94 59L101 322" stroke="#fff4cc" stroke-width="1.5"/>
+  <path d="M72 99V317M80 99V317M84 99V317M94 99V317M99 99V317" stroke="#fdc793" stroke-width=".9"/>
+  <path d="M83 338l7 10-7 10-7-10z" fill="#ffdc8b"/>
+  <!-- Short bow -->
+  <g transform="translate(152 183) rotate(26)">
+    <path d="M0 0Q-16 99-2 196" stroke="#421e23" stroke-width="7"/>
+    <path d="M0 0Q-16 99-2 196" stroke="#c07746" stroke-width="2"/>
+    <path d="M10 1V186" stroke="#fff5c8" stroke-width="4"/>
+    <path d="M-4 9L-3-3H13V4ZM-7 176H12V190H-7Z" fill="#362034" stroke="#c07d45" stroke-width="2"/>
+    <circle cx="3" cy="183" r="3" fill="#ffe5aa"/>
+  </g>
+</svg>
